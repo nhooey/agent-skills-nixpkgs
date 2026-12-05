@@ -1,5 +1,5 @@
 {
-  description = "agent-skills-nixpkgs vendored category — third-party Claude Code skills with no upstream Nix flake (caveman, clojure-skills, daymade, humanizer, malli, opinionated-software-engineering, pstack, rust-best-practices, shadow-cljs, skill-creator, superpowers, tla-check, trailofbits, typescript-strict, update-changelog).";
+  description = "agent-skills-nixpkgs vendored category — third-party Claude Code skills with no upstream Nix flake (caveman, clojure-skills, daymade, humanizer, leonardomso-rust-skills, low-level-dev-skills, malli, opinionated-software-engineering, pstack, rust-best-practices, rust-dev-skills, shadow-cljs, skill-creator, superpowers, tla-check, trailofbits, typescript-strict, update-changelog).";
 
   # Standalone `?dir=pkgs` face for the whole vendored category. The root flake
   # never reads this — it plain-`import`s ./default.nix (see that file's header).
@@ -60,8 +60,20 @@
       url = "github:blader/humanizer";
       flake = false;
     };
+    leonardomso-rust-skills-src = {
+      url = "github:leonardomso/rust-skills";
+      flake = false;
+    };
+    low-level-dev-skills-src = {
+      url = "github:mohitmishra786/low-level-dev-skills";
+      flake = false;
+    };
     opinionated-claude-skills-src = {
       url = "github:Pyroxin/opinionated-claude-skills";
+      flake = false;
+    };
+    rust-dev-skills-src = {
+      url = "github:saizul/rust-dev-skills";
       flake = false;
     };
     superpowers-src = {

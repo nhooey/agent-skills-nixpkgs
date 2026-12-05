@@ -44,6 +44,13 @@
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
+    rust-skills = {
+      url = "github:nhooey/rust-skills";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skills-nix.follows = "agent-skills-nix";
+      };
+    };
     skill-authoring-skills = {
       url = "github:nhooey/skill-authoring-skills";
       inputs = {
@@ -96,6 +103,18 @@
       url = "github:citypaul/.dotfiles";
       flake = false;
     };
+    leonardomso-rust-skills-src = {
+      url = "github:leonardomso/rust-skills";
+      flake = false;
+    };
+    low-level-dev-skills-src = {
+      url = "github:mohitmishra786/low-level-dev-skills";
+      flake = false;
+    };
+    rust-dev-skills-src = {
+      url = "github:saizul/rust-dev-skills";
+      flake = false;
+    };
   };
 
   outputs =
@@ -127,6 +146,7 @@
             git-skills
             nix-skills
             python-skills
+            rust-skills
             skill-authoring-skills
             software-design-skills
             typescript-skills
@@ -134,6 +154,9 @@
         };
         vendoredSources = {
           humanizer = humanizer;
+          "leonardomso-rust-skills" = vendored "leonardomso-rust-skills" inputs.leonardomso-rust-skills-src;
+          "low-level-dev-skills" = vendored "low-level-dev-skills" inputs.low-level-dev-skills-src;
+          "rust-dev-skills" = vendored "rust-dev-skills" inputs.rust-dev-skills-src;
           "skill-creator" = skill-creator;
           superpowers = superpowers;
           "typescript-strict" = vendored "typescript-strict" inputs.citypaul-dotfiles-src;

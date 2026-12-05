@@ -242,6 +242,38 @@
         "type": "github"
       }
     },
+    "leonardomso-rust-skills-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795704958,
+        "narHash": "sha256-9AFwv5+UG3fAd/ER846XdBJG1e2/LhPQXQLotlyEmok=",
+        "owner": "leonardomso",
+        "repo": "rust-skills",
+        "rev": "0e94a9e517cb2539bfd30694f5d785f610c27374",
+        "type": "github"
+      },
+      "original": {
+        "owner": "leonardomso",
+        "repo": "rust-skills",
+        "type": "github"
+      }
+    },
+    "low-level-dev-skills-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796483264,
+        "narHash": "sha256-4C7jpJEg3VLfkSLVjq0YXE37aZLqWxrrJw/myubSZCI=",
+        "owner": "mohitmishra786",
+        "repo": "low-level-dev-skills",
+        "rev": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mohitmishra786",
+        "repo": "low-level-dev-skills",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1791734076,
@@ -288,12 +320,31 @@
         "cursor-plugins-src": "cursor-plugins-src",
         "daymade-skills-src": "daymade-skills-src",
         "humanizer-src": "humanizer-src",
+        "leonardomso-rust-skills-src": "leonardomso-rust-skills-src",
+        "low-level-dev-skills-src": "low-level-dev-skills-src",
         "nixpkgs": "nixpkgs",
         "opinionated-claude-skills-src": "opinionated-claude-skills-src",
+        "rust-dev-skills-src": "rust-dev-skills-src",
         "superpowers-src": "superpowers-src",
         "systems": "systems_2",
         "trailofbits-skills-src": "trailofbits-skills-src",
         "younes-io-agent-skills-src": "younes-io-agent-skills-src"
+      }
+    },
+    "rust-dev-skills-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795928190,
+        "narHash": "sha256-2w2FGgFUGTAV5QTBY5szSVyVeQ4zgHH9eeY4OY4sQyg=",
+        "owner": "saizul",
+        "repo": "rust-dev-skills",
+        "rev": "ac3711081f2e4bc874b4f7a047d4a9cc80e0648a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "saizul",
+        "repo": "rust-dev-skills",
+        "type": "github"
       }
     },
     "superpowers-src": {
