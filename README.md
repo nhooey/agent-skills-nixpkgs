@@ -135,7 +135,15 @@ Curated unions of skills already provided by categories 1 and 2, built via `agen
 | `configuration`                    | The `github-policy-*` skills, `nix-flake-recursive-bump-input-versions`                                  |
 | `content`                          | —                                                                                                        |
 
-A repository's skills dev shell takes its family's combination as its one source, and adds a source of its own only for a language or tool the rest of its family doesn't use. `nix flake check` builds every combination (`checks.<system>.combination-<name>`), so a skill name a collection no longer has fails the check.
+A repository's skills dev shell takes its family's combination as its one source, and adds a source of its own only for a language or tool the rest of its family doesn't use.
+
+Composable language layers sit beside the family combinations and omit `base` so a repository in any family can pair `combinations.<family>` with a language layer:
+
+| Combination | Includes |
+| --- | --- |
+| `rust` | `rust-hygiene-functional-style` (`rust-skills`), `rust-skills` (`pkgs/leonardomso-rust-skills`), cherry-picked `rust-async-review`, `rust-workspace-setup`, `rust-error-handling`, `rust-testing-benches` (`pkgs/rust-dev-skills`), and cherry-picked `rust-build-times`, `rust-profiling`, `rust-sanitizers-miri`, `rust-async-internals`, `rust-debugging`, `rust-unsafe` (`pkgs/low-level-dev-skills`) |
+
+`nix flake check` builds every combination (`checks.<system>.combination-<name>`), so a skill name a collection no longer has fails the check.
 
 ## Dev shell
 

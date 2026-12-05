@@ -8,11 +8,14 @@ inputs: {
   "clojure-skills" = inputs.clojure-skills-src;
   daymade = inputs.daymade-skills-src;
   humanizer = inputs.humanizer-src;
+  "leonardomso-rust-skills" = inputs.leonardomso-rust-skills-src;
+  "low-level-dev-skills" = inputs.low-level-dev-skills-src;
   malli = inputs.clojure-malli-skill-src;
   "opinionated-software-engineering" = inputs.opinionated-claude-skills-src;
   pstack = inputs.cursor-plugins-src;
   "shadow-cljs" = inputs.clojure-shadow-cljs-skill-src;
   "rust-best-practices" = inputs.apollographql-skills-src;
+  "rust-dev-skills" = inputs.rust-dev-skills-src;
   "skill-creator" = inputs.anthropics-skills-src;
   superpowers = inputs.superpowers-src;
   "tla-check" = inputs.younes-io-agent-skills-src;
