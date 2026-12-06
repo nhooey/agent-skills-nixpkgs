@@ -7,25 +7,24 @@
 #
 # The families are those of the cross-repository plan:
 #
-#   skill-collections                 base + skill authoring
-#   skill-packaging                   skill-collections + input bumping
-#   nix-tooling                       base + input bumping + language packaging
-#                                     + shipped defaults + changelogs
-#   claude-code-tools                 base + agent plugins
-#                                     + shipped defaults + parsers + changelogs
+#   base                              5 high-signal local workflow routers
+#   skill-collections                 base + skill authoring + Python style
+#   skill-packaging                   skill-collections (nix-flakes covers input bumping)
+#   nix-tooling                       base + design hygiene + changelogs
+#   claude-code-tools                 base + design hygiene + changelogs
 #                                     + strict and functional TypeScript
-#   applications                      base + shipped defaults + changelogs
-#   browser-extensions-and-game-mods  base + shipped defaults
-#   configuration                     base + GitHub policy + input bumping
+#   applications                      base + design hygiene + changelogs
+#   browser-extensions-and-game-mods  base + design hygiene
+#   configuration                     base + GitHub repo policies
 #   content                           base
 #
 # Every first-party pick is a list of skill names, so a combination holds
 # exactly the skills named here: a new skill in a collection joins a family
 # only when it is added below, and a name a collection no longer has is an
-# evaluation error. Vendored sources are single skills, or (humanizer,
-# skill-creator, superpowers) the authoring set taken whole, as
-# `authoring.nix` takes it. Families splice `base` (or another family) in as a source, so each
-# shared set is defined once.
+# evaluation error. Generic textbook vendored sets (humanizer, skill-creator,
+# superpowers) stay available as opt-in packages and in `authoring.nix`, not in
+# default family combinations. Families splice `base` (or another family) in as
+# a source, so each shared set is defined once.
 #
 # `skillSources` holds the category-2 repos by input name and
 # `vendoredSources` the category-1 sources by pkgs/ directory name.
@@ -56,58 +55,22 @@ let
 
   base = mk "base" [
     (pick "coding-agent-skills" [
-      "coding-agent-headless-in-checkout"
-      "coding-agent-questions-as-first-class-prompts"
-      "coding-agent-readable-tool-calls"
-      "coding-agent-route-feedback-to-skills-over-memory"
-      "coding-agent-scratchpad-scripts"
-      "coding-agent-session-build-limits"
-      "coding-agent-subagent-delegation"
-      "coding-agent-use-existing-libraries-and-tools"
+      "coding-agent-workflows"
     ])
     (pick "git-skills" [
-      "git-hygiene-avoid-sweeping-operations"
-      "git-hygiene-branch-naming"
-      "git-hygiene-commit-message-format"
-      "git-hygiene-conventional-commits"
-      "git-hygiene-gitignore"
-      "git-hygiene-no-history-in-tracked-files"
-      "git-hygiene-push-force-safely"
-      "git-hygiene-ssh-remotes"
-      "git-workflow-curate-unpushed"
-      "git-workflow-inspect-before-commit"
-      "git-workflow-push-mode"
-      "git-workflow-tidy-branches"
-      "git-workflow-tidy-worktrees"
-      "github-hygiene-gh-cli-gotchas"
-      "github-hygiene-public-text-names-nothing-private"
-      "github-hygiene-pull-request-mirrors-commit"
-      "github-hygiene-refer-to-issues-and-pull-requests"
-      "github-hygiene-single-commit-pull-requests"
-      "github-workflow-browser-draft-preview"
-      "github-workflow-pull-request-changeset-prompt"
-      "github-workflow-pull-request-stacked"
-      "github-workflow-pull-request-status-line"
-      "github-workflow-pull-request-watcher"
-      "github-workflow-repo-activity"
+      "git-hygiene-and-workflows"
+      "github-pull-requests"
     ])
     (pick "nix-skills" [
       "nix-flakes"
     ])
     (pick "software-design-skills" [
-      "code-hygiene-line-breaks-for-reading"
-      "design-hygiene-names-from-precedent"
-      "design-hygiene-refactoring-and-prefactoring"
       "software-design-declarative-plan-graph"
     ])
   ];
 
-  inputBumping = pick "nix-skills" [
-    "nix-flake-recursive-bump-input-versions"
-  ];
-
-  shippedDefaults = pick "software-design-skills" [
-    "config-hygiene-shipped-defaults"
+  designHygiene = pick "software-design-skills" [
+    "design-hygiene"
   ];
 
   changelogs = {
@@ -120,17 +83,8 @@ let
       "python-hygiene-functional-style"
     ])
     (pick "skill-authoring-skills" [
-      "skill-authoring-write-for-a-capable-model"
+      "skill-authoring"
     ])
-    { source = vendoredSources.humanizer; }
-    {
-      source = vendoredSources."skill-creator";
-      prefix = "anthropic";
-    }
-    {
-      source = vendoredSources.superpowers;
-      prefix = "superpowers";
-    }
   ];
 
   families = {
@@ -138,26 +92,15 @@ let
     skill-collections = skillCollections;
     skill-packaging = mk "skill-packaging" [
       { source = skillCollections; }
-      inputBumping
     ];
     nix-tooling = mk "nix-tooling" [
       { source = base; }
-      inputBumping
-      (pick "nix-skills" [
-        "nix-language-packaging"
-      ])
-      shippedDefaults
+      designHygiene
       changelogs
     ];
     claude-code-tools = mk "claude-code-tools" [
       { source = base; }
-      (pick "coding-agent-skills" [
-        "coding-agent-plugin-authoring"
-      ])
-      shippedDefaults
-      (pick "software-design-skills" [
-        "design-hygiene-parsers-over-regular-expressions"
-      ])
+      designHygiene
       changelogs
       { source = vendoredSources."typescript-strict"; }
       (pick "typescript-skills" [
@@ -166,22 +109,17 @@ let
     ];
     applications = mk "applications" [
       { source = base; }
-      shippedDefaults
+      designHygiene
       changelogs
     ];
     browser-extensions-and-game-mods = mk "browser-extensions-and-game-mods" [
       { source = base; }
-      shippedDefaults
+      designHygiene
     ];
     configuration = mk "configuration" [
       { source = base; }
-      inputBumping
       (pick "git-skills" [
-        "github-policy-auto-delete-merged-branches"
-        "github-policy-codeowners"
-        "github-policy-merge-commits-only"
-        "github-policy-no-hosted-ci"
-        "github-policy-protect-default-branch"
+        "github-repo-policies"
       ])
     ];
     content = mk "content" [

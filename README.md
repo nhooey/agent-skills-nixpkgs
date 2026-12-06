@@ -123,17 +123,17 @@ Curated unions of skills already provided by categories 1 and 2, built via `agen
 
 [`sources/combinations/families.nix`](./sources/combinations/families.nix) holds one combination per repository family, each built on `base`:
 
-| Combination                        | Adds to `base`                                                                                           |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `base`                             | Git, GitHub, `nix-flakes`, `code-hygiene-line-breaks-for-reading`, `design-hygiene-names-from-precedent`, `design-hygiene-refactoring-and-prefactoring`, `software-design-declarative-plan-graph`, and the project-level coding-agent skills |
-| `skill-collections`                | Skill authoring: humanizer, skill-creator, superpowers, `skill-authoring-write-for-a-capable-model`, Python style for bundled scripts |
-| `skill-packaging`                  | `skill-collections`, plus `nix-flake-recursive-bump-input-versions`                                      |
-| `nix-tooling`                      | `nix-flake-recursive-bump-input-versions`, `nix-language-packaging`, `config-hygiene-shipped-defaults`, `update-changelog` |
-| `claude-code-tools`                | `coding-agent-plugin-authoring`, `config-hygiene-shipped-defaults`, `design-hygiene-parsers-over-regular-expressions`, `update-changelog`, `typescript-strict`, `typescript-hygiene-functional-style` |
-| `applications`                     | `config-hygiene-shipped-defaults`, `update-changelog`                                                    |
-| `browser-extensions-and-game-mods` | `config-hygiene-shipped-defaults`                                                                        |
-| `configuration`                    | The `github-policy-*` skills, `nix-flake-recursive-bump-input-versions`                                  |
-| `content`                          | —                                                                                                        |
+| Combination                        | Adds to `base`                                                                                                  |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `base`                             | `coding-agent-workflows`, `git-hygiene-and-workflows`, `github-pull-requests`, `nix-flakes`, `software-design-declarative-plan-graph` |
+| `skill-collections`                | `skill-authoring`, `python-hygiene-functional-style`                                                            |
+| `skill-packaging`                  | `skill-collections` (`nix-flakes` in `base` covers recursive input bumping)                                     |
+| `nix-tooling`                      | `design-hygiene`, `update-changelog`                                                                            |
+| `claude-code-tools`                | `design-hygiene`, `update-changelog`, `typescript-strict`, `typescript-hygiene-functional-style`                |
+| `applications`                     | `design-hygiene`, `update-changelog`                                                                            |
+| `browser-extensions-and-game-mods` | `design-hygiene`                                                                                                |
+| `configuration`                    | `github-repo-policies`                                                                                          |
+| `content`                          | —                                                                                                               |
 
 A repository's skills dev shell takes its family's combination as its one source, and adds a source of its own only for a language or tool the rest of its family doesn't use.
 
