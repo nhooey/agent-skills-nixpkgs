@@ -10,13 +10,17 @@
     systems.url = "github:nix-systems/default";
     agent-skills-nix = {
       url = "github:nhooey/agent-skills-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        document-skills.follows = "document-skills";
+      };
     };
     coding-agent-skills = {
       url = "github:nhooey/coding-agent-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     data-skills = {
@@ -38,6 +42,8 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         agent-skills-nix.follows = "agent-skills-nix";
+        agent-plugins-nix.inputs.agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     macos-skills = {
@@ -45,11 +51,15 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     nix-gstack = {
       url = "github:nhooey/nix-gstack";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        agent-skills-nix.follows = "agent-skills-nix";
+      };
     };
     nix-microsoft-skills = {
       url = "github:nhooey/nix-microsoft-skills";
@@ -63,6 +73,7 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     python-skills = {
@@ -71,6 +82,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     rust-skills = {
@@ -87,6 +99,8 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
+        skill-authoring-skills.follows = "skill-authoring-skills";
       };
     };
     skill-authoring-skills = {
@@ -95,6 +109,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     software-design-skills = {
@@ -103,6 +118,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     typescript-skills = {
@@ -111,6 +127,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     writing-skills = {
@@ -119,6 +136,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     xtdb-skills = {
@@ -127,10 +145,8 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         agent-skills-nix.follows = "agent-skills-nix";
-        skill-authoring-skills.inputs = {
-          systems.follows = "systems";
-          agent-skills-nix.follows = "agent-skills-nix";
-        };
+        document-skills.follows = "document-skills";
+        skill-authoring-skills.follows = "skill-authoring-skills";
       };
     };
   };
