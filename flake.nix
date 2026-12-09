@@ -423,6 +423,10 @@
       agent-skills-nix.devshellSkills.name = "agent-skills-nixpkgs";
 
       flake = {
+        lib = {
+          mkClaudeAiSkillZips = import ./lib/mk-claude-ai-skill-zips.nix;
+        };
+
         homeManagerModules.default = import ./lib/home-manager-module.nix;
 
         templates.default = {
@@ -442,6 +446,20 @@
         { system, ... }:
         let
           pkgs = nixpkgs.legacyPackages.${system};
+          allSkillPackages =
+            (aggregated.aggregatedFor "packages" system) // vendored.vendoredSkillsFor system;
+          mkClaudeAiSkillZips = import ./lib/mk-claude-ai-skill-zips.nix;
+          # Curated non-coding-agent user-level skills (writing, Markdown,
+          # document, and data) for Claude.ai custom skill uploads.
+          claudeAiSkillZips = mkClaudeAiSkillZips {
+            inherit pkgs;
+            skills = [
+              allSkillPackages.agent-skill-blader-humanizer
+              allSkillPackages.agent-skill-nhooey-data-hygiene
+              allSkillPackages.agent-skill-nhooey-markdown-hygiene
+              allSkillPackages.agent-skill-nhooey-writing-hygiene
+            ];
+          };
           # scripts/skillspkgs as a command; `nix`, `git` and `gh` come from
           # the user's own PATH, as they do for the rest of their work.
           skillspkgs-tool = pkgs.writeShellApplication {
@@ -451,8 +469,11 @@
           };
         in
         {
-          # Categories 2 (aggregated) + 1 (vendored), per-skill packages only.
-          packages = (aggregated.aggregatedFor "packages" system) // vendored.vendoredSkillsFor system;
+          # Categories 2 (aggregated) + 1 (vendored), per-skill packages plus
+          # the curated Claude.ai upload ZIP bundle.
+          packages = allSkillPackages // {
+            claude-ai-skill-zips = claudeAiSkillZips;
+          };
 
           legacyPackages = aggregated.aggregatedFor "legacyPackages" system;
 
@@ -557,6 +578,10 @@
             );
 
           checks.home-manager-module = import ./tests/home-manager-module.nix { inherit pkgs; };
+
+          checks.claude-ai-skill-zips = import ./tests/claude-ai-skill-zips.nix {
+            inherit pkgs claudeAiSkillZips;
+          };
 
           # The skill folders the base combination installs, which every family
           # includes, against the list in tests/combination-base-skills.txt.
