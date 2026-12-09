@@ -46,7 +46,10 @@
     # node in the lock instead of being pinned twice.
     agent-skills-nix = {
       url = "github:nhooey/agent-skills-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        document-skills.follows = "document-skills";
+      };
     };
     flake-parts.follows = "agent-skills-nix/flake-parts";
     systems.follows = "agent-skills-nix/systems";
@@ -74,6 +77,7 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     data-skills = {
@@ -104,6 +108,8 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
+        agent-plugins-nix.inputs.agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     macos-skills = {
@@ -114,6 +120,7 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     nix-gstack = {
@@ -144,6 +151,7 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     python-skills = {
@@ -154,6 +162,7 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     rust-skills = {
@@ -174,6 +183,8 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
+        skill-authoring-skills.follows = "skill-authoring-skills";
       };
     };
     skill-authoring-skills = {
@@ -184,6 +195,7 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     software-design-skills = {
@@ -194,6 +206,7 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     typescript-skills = {
@@ -204,6 +217,7 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     writing-skills = {
@@ -214,6 +228,7 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     xtdb-skills = {
@@ -224,14 +239,8 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
-        # xtdb-skills' citation checks come from skill-authoring-skills; its
-        # infrastructure follows this flake's too, so the lock keeps one copy.
-        skill-authoring-skills.inputs = {
-          systems.follows = "systems";
-          flake-parts.follows = "flake-parts";
-          treefmt-nix.follows = "treefmt-nix";
-          agent-skills-nix.follows = "agent-skills-nix";
-        };
+        document-skills.follows = "document-skills";
+        skill-authoring-skills.follows = "skill-authoring-skills";
       };
     };
 
@@ -576,6 +585,15 @@
                 reconcile = devshell.apps.${system}.reconcile.program;
               }
             );
+
+          checks.unique-skill-repos = import ./tests/unique-skill-repos.nix {
+            inherit pkgs;
+            rootLockPath = ./flake.lock;
+            rootSkillInputs =
+              builtins.attrNames (builtins.removeAttrs inputs infrastructureInputs)
+              ++ builtins.filter (nixpkgs.lib.hasSuffix "-src") (builtins.attrNames inputs);
+            aggregatedLockPath = ./sources/aggregated/flake.lock;
+          };
 
           checks.home-manager-module = import ./tests/home-manager-module.nix { inherit pkgs; };
 
