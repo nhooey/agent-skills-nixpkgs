@@ -111,8 +111,16 @@
       url = "github:mohitmishra786/low-level-dev-skills";
       flake = false;
     };
+    mattpocock-skills-src = {
+      url = "github:mattpocock/skills";
+      flake = false;
+    };
     rust-dev-skills-src = {
       url = "github:saizul/rust-dev-skills";
+      flake = false;
+    };
+    trailofbits-skills-src = {
+      url = "github:trailofbits/skills";
       flake = false;
     };
   };
@@ -156,9 +164,11 @@
           humanizer = humanizer;
           "leonardomso-rust-skills" = vendored "leonardomso-rust-skills" inputs.leonardomso-rust-skills-src;
           "low-level-dev-skills" = vendored "low-level-dev-skills" inputs.low-level-dev-skills-src;
+          mattpocock = vendored "mattpocock" inputs.mattpocock-skills-src;
           "rust-dev-skills" = vendored "rust-dev-skills" inputs.rust-dev-skills-src;
           "skill-creator" = skill-creator;
           superpowers = superpowers;
+          trailofbits = vendored "trailofbits" inputs.trailofbits-skills-src;
           "typescript-strict" = vendored "typescript-strict" inputs.citypaul-dotfiles-src;
           "update-changelog" = vendored "update-changelog" inputs.agent-stuff-src;
         };

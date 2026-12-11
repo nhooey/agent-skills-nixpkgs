@@ -299,6 +299,10 @@
       url = "github:mohitmishra786/low-level-dev-skills";
       flake = false;
     };
+    mattpocock-skills-src = {
+      url = "github:mattpocock/skills";
+      flake = false;
+    };
     opinionated-claude-skills-src = {
       url = "github:Pyroxin/opinionated-claude-skills";
       flake = false;
@@ -360,6 +364,7 @@
         "humanizer-src"
         "leonardomso-rust-skills-src"
         "low-level-dev-skills-src"
+        "mattpocock-skills-src"
         "opinionated-claude-skills-src"
         "rust-dev-skills-src"
         "superpowers-src"

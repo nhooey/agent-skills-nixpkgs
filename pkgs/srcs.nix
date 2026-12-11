@@ -11,6 +11,7 @@ inputs: {
   "leonardomso-rust-skills" = inputs.leonardomso-rust-skills-src;
   "low-level-dev-skills" = inputs.low-level-dev-skills-src;
   malli = inputs.clojure-malli-skill-src;
+  mattpocock = inputs.mattpocock-skills-src;
   "opinionated-software-engineering" = inputs.opinionated-claude-skills-src;
   pstack = inputs.cursor-plugins-src;
   "shadow-cljs" = inputs.clojure-shadow-cljs-skill-src;
