@@ -1414,6 +1414,22 @@
         "type": "github"
       }
     },
+    "mattpocock-skills-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796996986,
+        "narHash": "sha256-RPcdUwGU7SzAYaHYAIeFCTlageKF7TOx17rVgL659bE=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "nix-skills": {
       "inputs": {
         "agent-skills-nix": [
@@ -1494,6 +1510,7 @@
         "humanizer": "humanizer",
         "leonardomso-rust-skills-src": "leonardomso-rust-skills-src",
         "low-level-dev-skills-src": "low-level-dev-skills-src",
+        "mattpocock-skills-src": "mattpocock-skills-src",
         "nix-skills": "nix-skills",
         "nixpkgs": "nixpkgs",
         "python-skills": "python-skills",
@@ -1504,6 +1521,7 @@
         "software-design-skills": "software-design-skills",
         "superpowers": "superpowers",
         "systems": "systems_21",
+        "trailofbits-skills-src": "trailofbits-skills-src",
         "typescript-skills": "typescript-skills"
       }
     },
@@ -2013,6 +2031,22 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "trailofbits-skills-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791905066,
+        "narHash": "sha256-CPwPEFaD2PG+417ct5npp8uTpZmlw1iBmzPkdW+y498=",
+        "owner": "trailofbits",
+        "repo": "skills",
+        "rev": "8e54050ae63c2f62224c35b1616efe71865b4777",
+        "type": "github"
+      },
+      "original": {
+        "owner": "trailofbits",
+        "repo": "skills",
         "type": "github"
       }
     },

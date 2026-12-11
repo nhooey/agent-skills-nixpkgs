@@ -10,10 +10,10 @@
 #   base                              5 high-signal local workflow routers
 #   skill-collections                 base + skill authoring + Python style
 #   skill-packaging                   skill-collections (nix-flakes covers input bumping)
-#   nix-tooling                       base + design hygiene + changelogs
-#   claude-code-tools                 base + design hygiene + changelogs
+#   nix-tooling                       base + design hygiene + changelogs + refactoring
+#   claude-code-tools                 base + design hygiene + changelogs + refactoring
 #                                     + strict and functional TypeScript
-#   applications                      base + design hygiene + changelogs
+#   applications                      base + design hygiene + changelogs + refactoring
 #   browser-extensions-and-game-mods  base + design hygiene
 #   configuration                     base + GitHub repo policies
 #   content                           base
@@ -28,7 +28,7 @@
 #
 # `skillSources` holds the category-2 repos by input name and
 # `vendoredSources` the category-1 sources by pkgs/ directory name.
-{
+itemArgs@{
   nixpkgs,
   agent-skills-nix,
   systems,
@@ -77,6 +77,8 @@ let
     source = vendoredSources."update-changelog";
   };
 
+  refactoring = (import ./refactoring.nix itemArgs).combinations.refactoring;
+
   skillCollections = mk "skill-collections" [
     { source = base; }
     (pick "python-skills" [
@@ -97,11 +99,13 @@ let
       { source = base; }
       designHygiene
       changelogs
+      { source = refactoring; }
     ];
     claude-code-tools = mk "claude-code-tools" [
       { source = base; }
       designHygiene
       changelogs
+      { source = refactoring; }
       { source = vendoredSources."typescript-strict"; }
       (pick "typescript-skills" [
         "typescript-hygiene-functional-style"
@@ -111,6 +115,7 @@ let
       { source = base; }
       designHygiene
       changelogs
+      { source = refactoring; }
     ];
     browser-extensions-and-game-mods = mk "browser-extensions-and-game-mods" [
       { source = base; }
