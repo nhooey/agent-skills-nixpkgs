@@ -12,7 +12,7 @@ The 23 downstream skill repositories (19 collections and 4 packaging repositorie
 ## Desired state
 
 - All 23 downstream skill repositories lock `skillspkgs-combinations` to the narrowed families.
-- The 7 collections that track Python files (`coding-agent-skills`, `git-skills`, `nix-microsoft-skills`, `document-skills`, `mynixos-legacy-skills`, `legal-skills`, and `shell-skills`) also include the `python` block.
+- The 7 collections that track Python files (`coding-agent-skills`, `git-skills`, `nix-microsoft-skills`, `document-skills`, `shell-skills`, and two private skill collections) also include the `python` block.
 
 ## Transition
 

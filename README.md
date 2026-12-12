@@ -103,7 +103,7 @@ Both locks must also pin each repo (and `agent-skills-nix`) at the same rev: the
 
 ```bash
 skillspkgs bump-chain -m "Brings in the PR watcher's ask-once answers." \
-  --devshell ~/git/nhooey/nhooey-mynixos/skills-devshell \
+  --devshell ~/src/my-project/skills-devshell \
   git-skills nix-skills
 ```
 

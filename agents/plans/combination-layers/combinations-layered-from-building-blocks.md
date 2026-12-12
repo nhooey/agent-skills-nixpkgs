@@ -40,7 +40,7 @@ A set earns a block when 2 or more families, or 3 or more repositories, take it.
 | `github-policy` | the 4 `github-policy-*` skills | `configuration`; the 4 hand-written repositories that take git-skills whole |
 | `python` | `python-hygiene-functional-style` | the 6 repositories that add it today, plus the 7 collections with Python |
 | `development-workflow` | superpowers, prefixed: `brainstorming`, `writing-plans`, `executing-plans`, `subagent-driven-development`, `dispatching-parallel-agents`, `test-driven-development`, `systematic-debugging`, `requesting-code-review`, `receiving-code-review`, `verification-before-completion`, `finishing-a-development-branch`, `using-git-worktrees` (12) | a private application repository; no family by default |
-| `nix-clojure` (candidate) | `nix-clojure` | nix-cljfmt, nix-github-actions-cache-bench, temptask |
+| `nix-clojure` (candidate) | `nix-clojure` | nix-cljfmt, nix-github-actions-cache-bench, a private Clojure application |
 
 ### Families
 
@@ -65,7 +65,7 @@ A set earns a block when 2 or more families, or 3 or more repositories, take it.
 
 - **Taken by 1 or 2 repositories:** `coding-agent-browser-selection`, `design-hygiene-find-implicit-models`, `github-hygiene-single-commit-pull-requests`, `nix-java`, `superpowers-using-superpowers`, `typescript-strict` (stays a `claude-code-tools` extra).
 - **Taken by 3 but in no shared set:** `coding-agent-kanban-turn-responses` (`coding-agent-kanban-turns` and two private repositories).
-- **Domain packs:** mynixos-legacy-skills, xtdb-skills, temptask's vendored Clojure skills and its own two, and private repositories' trailofbits, tla-check, pstack, and gstack picks.
+- **Domain packs:** xtdb-skills, private domain skill collections, a private Clojure application's vendored Clojure skills and its own two, and private repositories' trailofbits, tla-check, pstack, and gstack picks.
 - **In no dev shell today:** `git-workflow-tidy-worktrees`, `nix-language-packaging`, the other 5 coding-agent skills, the other 4 software-design skills, 3 writing skills, data-skills, macos-skills, agent-output-skills.
 
 ### Open questions
@@ -81,6 +81,6 @@ A set earns a block when 2 or more families, or 3 or more repositories, take it.
 7. **`writing-hygiene-declarative-statements`:** add to `base`?
    `software-design-declarative-plan-graph`, which is in base, names it as a related skill.
 8. **The 5 hand-written dev shells:** migrate them (Wave C)?
-   `nix-worktrees` still points at `skills-git` and `skills-nix`; `claude-in-nix-devshell` has been idle since 2026-10-19.
+   `git-worktree-manager` still points at `skills-git` and `skills-nix` (the fifth hand-written repository has since been archived).
 9. **`coding-agent-kanban-turn-responses`:** 3 repositories take it.
    Leave single, or put it in `base`?
