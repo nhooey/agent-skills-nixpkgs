@@ -41,9 +41,9 @@
     # `agent-skills-nix` is the builder library (mkSkillFlake / mkAllSkillsFlake /
     # mkAggregateSkillsFlake / mkCombination / mkSkillsEnv) used to build
     # categories 1 and 3. It is also the single source of truth for the shared
-    # builder infra: flake-parts / systems / devshell / treefmt-nix below alias
-    # onto its copies rather than pinning their own, so each collapses to one
-    # node in the lock instead of being pinned twice.
+    # builder infra: flake-parts / systems / devshell below alias onto its
+    # copies rather than pinning their own, so each collapses to one node in
+    # the lock instead of being pinned twice.
     agent-skills-nix = {
       url = "github:nhooey/agent-skills-nix";
       inputs = {
@@ -54,7 +54,6 @@
     flake-parts.follows = "agent-skills-nix/flake-parts";
     systems.follows = "agent-skills-nix/systems";
     devshell.follows = "agent-skills-nix/devshell";
-    treefmt-nix.follows = "agent-skills-nix/treefmt-nix";
 
     # ---- CATEGORY 2: first-party repos that ship their own flake (aggregated) ----
     # `agent-skills-nix.follows` keeps these on the same agent-skills-nix rev as
@@ -64,18 +63,16 @@
     # drift on their `passthru` contract — e.g. `flakeSkillName missing` at
     # `darwin-rebuild switch` time.
     # Each source repo below follows the shared infra inputs (systems /
-    # flake-parts / treefmt-nix / devshell) onto this flake's copies — which in
-    # turn follow agent-skills-nix's — so the lock keeps one node per infra
-    # flake instead of one per source. The aggregated graph is otherwise
-    # dominated by duplicate nix-systems / flake-parts / devshell / treefmt-nix
-    # subtrees.
+    # flake-parts) onto this flake's copies — which in turn follow
+    # agent-skills-nix's — so the lock keeps one node per infra flake instead
+    # of one per source. The aggregated graph is otherwise dominated by
+    # duplicate nix-systems / flake-parts subtrees.
     coding-agent-skills = {
       url = "github:nhooey/coding-agent-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
       };
@@ -86,7 +83,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
@@ -96,7 +92,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
@@ -106,7 +101,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         agent-plugins-nix.inputs.agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
@@ -118,7 +112,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
       };
@@ -129,7 +122,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
@@ -139,7 +131,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
@@ -149,7 +140,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
       };
@@ -160,7 +150,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
       };
@@ -171,7 +160,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
@@ -181,7 +169,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
         skill-authoring-skills.follows = "skill-authoring-skills";
@@ -193,7 +180,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
       };
@@ -204,7 +190,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
       };
@@ -215,7 +200,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
       };
@@ -226,7 +210,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
       };
@@ -237,7 +220,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
         skill-authoring-skills.follows = "skill-authoring-skills";
@@ -350,7 +332,6 @@
         "systems"
         "devshell"
         "agent-skills-nix"
-        "treefmt-nix"
         "agent-stuff-src"
         "anthropics-skills-src"
         "apollographql-skills-src"
@@ -410,31 +391,38 @@
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import inputs.systems;
-      # The devshell-skills module bundles agent-skills-nix's OWN devshell
-      # flakeModule, so we do NOT import `inputs.devshell.flakeModule` here too
-      # (that would double-import the devshell module). The `devshell` input
-      # itself stays declared above (following agent-skills-nix's copy)
-      # as an `infrastructureInputs` member.
+      # Partition development-only outputs (`checks`, `devShells`, `formatter`)
+      # into `./dev`, keeping `treefmt-nix` and `declarative-plans` out of the
+      # root flake inputs for downstream consumers. The devshell-skills module
+      # bundles `agent-skills-nix`'s own devshell flakeModule, so we do NOT
+      # import `inputs.devshell.flakeModule` too (that would double-import the
+      # devshell module).
       imports = [
-        inputs.agent-skills-nix.flakeModules.devshellSkills
-        inputs.treefmt-nix.flakeModule
-        # One `combination-<name>` check per combination: building its env
-        # proves every skill it names resolves and no two collide.
-        {
-          perSystem =
-            { system, ... }:
-            {
-              checks = nixpkgs.lib.mapAttrs' (
-                name: combination: nixpkgs.lib.nameValuePair "combination-${name}" combination.env.${system}
-              ) combos.combinations;
-            };
-        }
+        inputs.flake-parts.flakeModules.partitions
       ];
 
-      # Dev-shell options consumed by the devshellSkills module above: name the
-      # shell, generate the stock motd, reconcile skills-devshell/ at project
-      # scope, and prepend the standard ci/dev/maintenance command trio.
-      agent-skills-nix.devshellSkills.name = "agent-skills-nixpkgs";
+      partitionedAttrs = {
+        checks = "dev";
+        devShells = "dev";
+        formatter = "dev";
+      };
+
+      partitions.dev = {
+        extraInputsFlake = ./dev;
+        module = {
+          imports = [
+            inputs.agent-skills-nix.flakeModules.devshellSkills
+            (import ./dev/flake-module.nix {
+              inherit
+                aggregated
+                combos
+                infrastructureInputs
+                ;
+              rootInputs = inputs;
+            })
+          ];
+        };
+      };
 
       flake = {
         lib = {
@@ -474,13 +462,6 @@
               allSkillPackages.agent-skill-nhooey-writing-hygiene
             ];
           };
-          # scripts/skillspkgs as a command; `nix`, `git` and `gh` come from
-          # the user's own PATH, as they do for the rest of their work.
-          skillspkgs-tool = pkgs.writeShellApplication {
-            name = "skillspkgs";
-            runtimeInputs = [ pkgs.jq ];
-            text = builtins.readFile ./scripts/skillspkgs;
-          };
         in
         {
           # Categories 2 (aggregated) + 1 (vendored), per-skill packages plus
@@ -490,165 +471,6 @@
           };
 
           legacyPackages = aggregated.aggregatedFor "legacyPackages" system;
-
-          # The motd, the install-skills startup, and the standard + skills
-          # command lists all come from agent-skills-nix.flakeModules.
-          # devshellSkills (imported above). We only set the name and add this
-          # repo's own packages; the module's command lists merge with ours.
-          devshells.default = {
-            packages = [
-              pkgs.jq
-              pkgs.python3
-            ];
-            commands = [
-              {
-                category = "maintenance";
-                package = skillspkgs-tool;
-                help = "Bump skill inputs and keep the sources/aggregated lock in step (skillspkgs --help)";
-              }
-            ];
-          };
-
-          # `sources/aggregated/flake.{nix,lock}` is a second copy of the
-          # category-2 inputs (see its header), and bumping the root's lock
-          # leaves its lock behind. A stale rev there can stop evaluating under
-          # the agent-skills-nix it pins while the root still works. Fail if it
-          # declares a different repo set or locks any of them (or
-          # agent-skills-nix) at a different rev than the root; its own
-          # `nix flake check` then evaluates it as a skills source.
-          checks.aggregated-subflake-in-sync =
-            let
-              inherit (nixpkgs) lib;
-              rootLock = lib.importJSON ./flake.lock;
-              subLock = lib.importJSON ./sources/aggregated/flake.lock;
-              # A `follows` input is a path list, not a node name; it pins nothing.
-              revOf =
-                lock: name:
-                let
-                  node = lock.nodes.root.inputs.${name} or null;
-                in
-                if builtins.isString node then lock.nodes.${node}.locked.rev else null;
-              rootRepos = builtins.attrNames (builtins.removeAttrs inputs infrastructureInputs);
-              subRepos = builtins.attrNames (
-                builtins.removeAttrs subLock.nodes.root.inputs [
-                  "nixpkgs"
-                  "systems"
-                  "agent-skills-nix"
-                ]
-              );
-              missing = lib.subtractLists subRepos rootRepos;
-              extra = lib.subtractLists rootRepos subRepos;
-              drifted = builtins.filter (n: revOf rootLock n != revOf subLock n) (
-                [ "agent-skills-nix" ] ++ lib.intersectLists rootRepos subRepos
-              );
-              problems =
-                map (n: "missing from sources/aggregated: ${n}") missing
-                ++ map (n: "not aggregated by the root: ${n}") extra
-                ++ map (
-                  n:
-                  "${n}: root locks ${toString (revOf rootLock n)}, sources/aggregated locks ${toString (revOf subLock n)}"
-                ) drifted;
-            in
-            pkgs.runCommand "aggregated-subflake-in-sync" { } (
-              if problems == [ ] then
-                "touch $out"
-              else
-                ''
-                  cat >&2 <<'EOF'
-                  sources/aggregated/flake.{nix,lock} has drifted from the root flake:
-                    ${lib.concatStringsSep "\n  " problems}
-                  Declare the same repos in both, then pin the sub-flake to the root's revs
-                  by running `skillspkgs sync-aggregated` in the dev shell.
-                  EOF
-                  exit 1
-                ''
-            );
-
-          # The same check `nix flake check ./sources/aggregated` runs, over the
-          # root's copy of the aggregated repos, which the check above holds at
-          # the sub-flake's revs: consume them as a dev-shell skills source and
-          # build the reconcile app over every skill they expose.
-          checks.aggregated-as-skills-source =
-            let
-              devshell = agent-skills-nix.lib.mkDevshellSkillsFlake {
-                inherit nixpkgs;
-                systems = [ system ];
-                name = "aggregated-check";
-                sources = [
-                  {
-                    source = {
-                      packages.${system} = aggregated.aggregatedFor "packages" system;
-                      legacyPackages.${system} = aggregated.aggregatedFor "legacyPackages" system;
-                    };
-                  }
-                ];
-              };
-            in
-            pkgs.writeText "aggregated-as-skills-source" (
-              builtins.toJSON {
-                packages = builtins.attrNames devshell.packages.${system};
-                reconcile = devshell.apps.${system}.reconcile.program;
-              }
-            );
-
-          checks.unique-skill-repos = import ./tests/unique-skill-repos.nix {
-            inherit pkgs;
-            rootLockPath = ./flake.lock;
-            rootSkillInputs =
-              builtins.attrNames (builtins.removeAttrs inputs infrastructureInputs)
-              ++ builtins.filter (nixpkgs.lib.hasSuffix "-src") (builtins.attrNames inputs);
-            aggregatedLockPath = ./sources/aggregated/flake.lock;
-          };
-
-          checks.home-manager-module = import ./tests/home-manager-module.nix { inherit pkgs; };
-
-          checks.claude-ai-skill-zips = import ./tests/claude-ai-skill-zips.nix {
-            inherit pkgs claudeAiSkillZips;
-          };
-
-          # The skill folders the base combination installs, which every family
-          # includes, against the list in tests/combination-base-skills.txt.
-          checks.combination-base-skills = pkgs.runCommand "combination-base-skills" {
-            installed = combos.combinations.base.env.${system};
-            expected = ./tests/combination-base-skills.txt;
-          } (builtins.readFile ./tests/combination-base-skills.sh);
-
-          # Lint scripts/skillspkgs and unit-test its pure functions.
-          checks.skillspkgs-tool =
-            pkgs.runCommand "skillspkgs-tool-test"
-              {
-                src = nixpkgs.lib.fileset.toSource {
-                  root = ./.;
-                  fileset = nixpkgs.lib.fileset.unions [
-                    ./scripts/skillspkgs
-                    ./tests/skillspkgs.bats
-                  ];
-                };
-                nativeBuildInputs = [
-                  pkgs.bats
-                  pkgs.jq
-                  pkgs.shellcheck
-                ];
-              }
-              ''
-                cd $src
-                shellcheck --external-sources scripts/skillspkgs tests/skillspkgs.bats
-                bats tests/skillspkgs.bats
-                touch $out
-              '';
-
-          treefmt = {
-            projectRootFile = "flake.nix";
-            programs = {
-              nixfmt.enable = true;
-              shfmt.enable = true;
-              yamlfmt.enable = true;
-            };
-            settings.formatter.markdown-sentence-per-line = {
-              command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;
-              includes = [ "*.md" ];
-            };
-          };
         };
     };
 }
