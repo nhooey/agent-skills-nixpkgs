@@ -162,6 +162,11 @@
             claudeAiSkillZips = self.packages.${system}.claude-ai-skill-zips;
           };
 
+          catalog = import ../tests/catalog.nix {
+            inherit pkgs;
+            inherit (self.packages.${system}) catalog;
+          };
+
           # The skill folders the base combination installs, which every family
           # includes, against the list in `tests/combination-base-skills.txt`.
           combination-base-skills = pkgs.runCommand "combination-base-skills" {
