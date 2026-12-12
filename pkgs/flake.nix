@@ -1,5 +1,5 @@
 {
-  description = "agent-skills-nixpkgs vendored category — third-party Claude Code skills with no upstream Nix flake (caveman, clojure-skills, daymade, humanizer, leonardomso-rust-skills, low-level-dev-skills, malli, mattpocock, opinionated-software-engineering, pstack, rust-best-practices, rust-dev-skills, shadow-cljs, skill-creator, superpowers, tla-check, trailofbits, typescript-strict, update-changelog).";
+  description = "agent-skills-nixpkgs vendored category — third-party Claude Code skills with no upstream Nix flake (caveman, clojure-skills, daymade, humanizer, leonardomso-rust-skills, low-level-dev-skills, malli, mattpocock, opinionated-software-engineering, pstack, rust-best-practices, rust-dev-skills, shadow-cljs, skill-creator, superpowers, tla-check, trailofbits, typescript-strict, update-changelog, web-design-guidelines).";
 
   # Standalone `?dir=pkgs` face for the whole vendored category. The root flake
   # never reads this — it plain-`import`s ./default.nix (see that file's header).
@@ -86,6 +86,10 @@
     };
     trailofbits-skills-src = {
       url = "github:trailofbits/skills";
+      flake = false;
+    };
+    vercel-labs-agent-skills-src = {
+      url = "github:vercel-labs/agent-skills";
       flake = false;
     };
     younes-io-agent-skills-src = {

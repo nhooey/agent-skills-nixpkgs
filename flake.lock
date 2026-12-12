@@ -1036,6 +1036,7 @@
         ],
         "trailofbits-skills-src": "trailofbits-skills-src",
         "typescript-skills": "typescript-skills",
+        "vercel-labs-agent-skills-src": "vercel-labs-agent-skills-src",
         "writing-skills": "writing-skills",
         "xtdb-skills": "xtdb-skills",
         "younes-io-agent-skills-src": "younes-io-agent-skills-src"
@@ -1807,6 +1808,22 @@
         "owner": "unicode-org",
         "ref": "release-49",
         "repo": "cldr",
+        "type": "github"
+      }
+    },
+    "vercel-labs-agent-skills-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796992437,
+        "narHash": "sha256-Rb5i3wzD1HGmRdugEaF2CumdKrvGhL836EwHmWmFawQ=",
+        "owner": "vercel-labs",
+        "repo": "agent-skills",
+        "rev": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vercel-labs",
+        "repo": "agent-skills",
         "type": "github"
       }
     },
