@@ -59,6 +59,7 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     nix-microsoft-skills = {
@@ -66,6 +67,7 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     nix-skills = {

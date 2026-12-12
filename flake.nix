@@ -123,6 +123,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     nix-microsoft-skills = {
@@ -132,6 +133,7 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         agent-skills-nix.follows = "agent-skills-nix";
+        document-skills.follows = "document-skills";
       };
     };
     nix-skills = {
