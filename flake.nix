@@ -301,6 +301,10 @@
       url = "github:trailofbits/skills";
       flake = false;
     };
+    vercel-labs-agent-skills-src = {
+      url = "github:vercel-labs/agent-skills";
+      flake = false;
+    };
     younes-io-agent-skills-src = {
       url = "github:younes-io/agent-skills";
       flake = false;
@@ -350,6 +354,7 @@
         "rust-dev-skills-src"
         "superpowers-src"
         "trailofbits-skills-src"
+        "vercel-labs-agent-skills-src"
         "younes-io-agent-skills-src"
       ];
 

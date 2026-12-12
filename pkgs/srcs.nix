@@ -23,4 +23,5 @@ inputs: {
   "typescript-strict" = inputs.citypaul-dotfiles-src;
   trailofbits = inputs.trailofbits-skills-src;
   "update-changelog" = inputs.agent-stuff-src;
+  "web-design-guidelines" = inputs.vercel-labs-agent-skills-src;
 }
