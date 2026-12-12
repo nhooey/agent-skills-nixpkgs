@@ -7,12 +7,12 @@ needs: [export-building-block-combinations]
 
 ## Observed state
 
-Five repositories predate the family combinations and maintain hand-written skill dev shells: `chrome-extension-declarative-tab-groups`, `nix-devshell-cached-exports`, `nix-worktrees`, `claude-in-nix-devshell`, and one private application repository.
-`nix-worktrees` still points at the old `skills-git` and `skills-nix` repositories, the private application repository uses `sources/aggregated` with 11 superpowers skills, and `claude-in-nix-devshell` is on `origin/main` and idle since 2026-10-19.
+Four active repositories predate the family combinations and maintain hand-written skill dev shells: `chrome-extension-declarative-tab-groups`, `nix-devshell-cached-exports`, `git-worktree-manager`, and one private application repository.
+`git-worktree-manager` still points at the old `skills-git` and `skills-nix` repositories, and the private application repository uses `sources/aggregated` with 11 superpowers skills.
 
 ## Desired state
 
-Each of the 5 repositories (as agreed) declares its skills through a family combination plus any needed building blocks (including `development-workflow` for the private application repository).
+Each of the 4 repositories (as agreed) declares its skills through a family combination plus any needed building blocks (including `development-workflow` for the private application repository).
 
 ## Transition
 

@@ -43,7 +43,7 @@ Options:
 
 Environment:
   NUR_PACKAGES_DIR  Checkout of nhooey/nur-packages
-                    (default: ~/git/github/nhooey/nur-packages)
+                    (default: ../nur-packages relative to this repo)
   SKILLS_DEVSHELLS  Colon-separated dev-shell dirs, added to --devshell
 EOF
 }
@@ -331,8 +331,8 @@ cmd_bump_chain() {
   done
 
   local nur root
-  nur=${NUR_PACKAGES_DIR:-$HOME/git/github/nhooey/nur-packages}
   root=$(repo_root)
+  nur=${NUR_PACKAGES_DIR:-$root/../nur-packages}
   system=$(nix eval --impure --raw --expr builtins.currentSystem)
 
   # skillspkgs
