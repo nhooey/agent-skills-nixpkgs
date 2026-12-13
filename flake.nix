@@ -434,6 +434,7 @@
       flake = {
         lib = {
           mkClaudeAiSkillZips = import ./lib/mk-claude-ai-skill-zips.nix;
+          mkSkillsCatalog = import ./lib/mk-skills-catalog.nix;
         };
 
         homeManagerModules.default = import ./lib/home-manager-module.nix;
@@ -458,6 +459,12 @@
           allSkillPackages =
             (aggregated.aggregatedFor "packages" system) // vendored.vendoredSkillsFor system;
           mkClaudeAiSkillZips = import ./lib/mk-claude-ai-skill-zips.nix;
+          mkSkillsCatalog = import ./lib/mk-skills-catalog.nix;
+          catalog = mkSkillsCatalog {
+            inherit pkgs system;
+            skillPackages = allSkillPackages;
+            inherit (combos) combinations;
+          };
           # Curated non-coding-agent user-level skills (writing, Markdown,
           # document, and data) for Claude.ai custom skill uploads.
           claudeAiSkillZips = mkClaudeAiSkillZips {
@@ -472,8 +479,9 @@
         in
         {
           # Categories 2 (aggregated) + 1 (vendored), per-skill packages plus
-          # the curated Claude.ai upload ZIP bundle.
+          # the pre-built skill catalog and curated Claude.ai upload ZIP bundle.
           packages = allSkillPackages // {
+            inherit catalog;
             claude-ai-skill-zips = claudeAiSkillZips;
           };
 
