@@ -14,12 +14,6 @@
     inputs.treefmt-nix.flakeModule
   ];
 
-  # Dev-shell options consumed by `agent-skills-nix.flakeModules.devshellSkills`
-  # (imported alongside this module in the `dev` partition): name the shell,
-  # generate the stock motd, reconcile `skills-devshell/` at project scope, and
-  # prepend the standard ci/dev/maintenance command trio.
-  agent-skills-nix.devshellSkills.name = "agent-skills-nixpkgs";
-
   perSystem =
     { pkgs, system, ... }:
     let
@@ -36,11 +30,10 @@
       plansPkg = inputs.declarative-plans.packages.${system}.plans;
     in
     {
-      # The motd, the install-skills startup, and the standard + skills
-      # command lists all come from `agent-skills-nix.flakeModules.devshellSkills`
-      # (imported in the `dev` partition). We only set the name and add this
-      # repo's own packages and commands; the module's lists merge with ours.
       devshells.default = {
+        name = "agent-skills-nixpkgs";
+        motd = "\n{202}agent-skills-nixpkgs{reset} — run {bold}menu{reset} to list commands.\n";
+        devshell.startup.skills-nudge.text = builtins.readFile ../nix/skills-nudge.sh;
         packages = [
           markdownSentencePerLinePkg
           plansPkg
@@ -49,10 +42,33 @@
           pkgs.python3
         ];
         commands = [
+          # ci
+          {
+            category = "ci";
+            name = "check";
+            help = "Run nix flake check";
+            command = "nix flake check \"$@\"";
+          }
+
+          # dev
+          {
+            category = "dev";
+            name = "fmt";
+            help = "Format the tree with treefmt";
+            command = "nix fmt \"$@\"";
+          }
+
+          # maintenance
           {
             category = "maintenance";
             package = skillspkgs-tool;
             help = "Bump skill inputs and keep the sources/aggregated lock in step (skillspkgs --help)";
+          }
+          {
+            category = "maintenance";
+            name = "update-flake";
+            help = "Update all flake inputs and rewrite flake.lock";
+            command = "nix flake update \"$@\"";
           }
         ];
       };

@@ -147,17 +147,14 @@ Composable language layers sit beside the family combinations and omit `base` so
 
 ## Dev shell
 
-`nix develop` enters the dev shell and reconciles the skills `skills-devshell/` declares. It carries these commands; `menu` lists them:
+`nix develop` enters the dev shell and reconciles the skills `.agents/skills.yaml` declares when `agent-skills-catalog-reconcile` is installed (or prints a sync hint otherwise). It carries these commands; `menu` lists them:
 
-| Command                  | What it does                                                                     |
-|--------------------------|----------------------------------------------------------------------------------|
-| `check`                  | Run `nix flake check`                                                            |
-| `skillspkgs`             | Bump skill inputs and keep the locks in step; `skillspkgs --help` lists them     |
-| `fmt`                    | Format the tree with treefmt                                                     |
-| `update-flake`           | Update all flake inputs and rewrite `flake.lock`                                 |
-| `reconcile-skills`       | Install, update and sweep the dev shell's skills, as entering it does            |
-| `update-skills-devshell` | Bump the `skills-devshell/` lock (the skill set), then reconcile the skills      |
-| `reap-skills`            | Remove every skill the dev shell installed (`--yes` skips the prompt)            |
+| Command        | What it does                                                                 |
+|----------------|------------------------------------------------------------------------------|
+| `check`        | Run `nix flake check`                                                        |
+| `skillspkgs`   | Bump skill inputs and keep the locks in step; `skillspkgs --help` lists them |
+| `fmt`          | Format the tree with treefmt                                                 |
+| `update-flake` | Update all flake inputs and rewrite `flake.lock`                             |
 
 ## How it relates to other repos
 
