@@ -1,5 +1,5 @@
 # Pure-Nix verification of `packages.<system>.catalog`:
-#   - `catalog.json` is valid JSON matching schema v1 (`version`, `skills`, `families`)
+#   - `catalog.json` is valid JSON matching schema v1 (`version`, `catalog_url`, `rev`, `skills`, `families`)
 #   - core families are present and non-empty
 #   - every family list is sorted, unique, and references only keys in `skills`
 #   - every skill entry has valid `path` and `storePath`, and `skills/<name>/SKILL.md` resolves
@@ -60,6 +60,13 @@ let
 in
 assert lib.assertMsg (manifest.version == 1)
   "catalog check: expected version 1, got ${toString (manifest.version or null)}";
+assert lib.assertMsg ((manifest.catalog_url or null) == "github:nhooey/agent-skills-nixpkgs")
+  "catalog check: expected catalog_url github:nhooey/agent-skills-nixpkgs, got ${
+    toString (manifest.catalog_url or null)
+  }";
+assert lib.assertMsg (
+  manifest ? rev && (manifest.rev == null || (builtins.isString manifest.rev && manifest.rev != ""))
+) "catalog check: expected rev key to be a non-empty string or null";
 assert lib.assertMsg (
   builtins.isAttrs manifest.skills && manifest.skills != { }
 ) "catalog check: skills must be a non-empty attrset";

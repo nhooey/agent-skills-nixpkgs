@@ -1,7 +1,7 @@
 # Builds the pre-built skill catalog derivation (`packages.<system>.catalog`)
 # using native Nix primitives (`pkgs.formats.json` + `pkgs.linkFarm`):
 #
-#   $out/catalog.json          v1 manifest (`version`, `skills`, `families`)
+#   $out/catalog.json          v1 manifest (`version`, `catalog_url`, `rev`, `skills`, `families`)
 #   $out/skills/<skill-name>   symlink to each skill's store directory
 #
 # Home Manager installs this single derivation at
@@ -13,6 +13,8 @@
   combinations,
   system,
   name ? "agent-skills-catalog",
+  catalogUrl ? "github:nhooey/agent-skills-nixpkgs",
+  rev ? null,
 }:
 let
   inherit (pkgs) lib;
@@ -70,6 +72,8 @@ let
 
   manifest = {
     version = 1;
+    catalog_url = catalogUrl;
+    inherit rev;
     skills = lib.mapAttrs (skillName: entry: {
       path = "skills/${skillName}";
       storePath = entry.skillDir;
