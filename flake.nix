@@ -464,6 +464,7 @@
             inherit pkgs system;
             skillPackages = allSkillPackages;
             inherit (combos) combinations;
+            rev = self.rev or self.dirtyRev or null;
           };
           # Curated non-coding-agent user-level skills (writing, Markdown,
           # document, and data) for Claude.ai custom skill uploads.
