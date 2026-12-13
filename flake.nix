@@ -400,10 +400,7 @@
       systems = import inputs.systems;
       # Partition development-only outputs (`checks`, `devShells`, `formatter`)
       # into `./dev`, keeping `treefmt-nix` and `declarative-plans` out of the
-      # root flake inputs for downstream consumers. The devshell-skills module
-      # bundles `agent-skills-nix`'s own devshell flakeModule, so we do NOT
-      # import `inputs.devshell.flakeModule` too (that would double-import the
-      # devshell module).
+      # root flake inputs for downstream consumers.
       imports = [
         inputs.flake-parts.flakeModules.partitions
       ];
@@ -418,7 +415,7 @@
         extraInputsFlake = ./dev;
         module = {
           imports = [
-            inputs.agent-skills-nix.flakeModules.devshellSkills
+            inputs.devshell.flakeModule
             (import ./dev/flake-module.nix {
               inherit
                 aggregated
