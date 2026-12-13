@@ -33,7 +33,6 @@
       devshells.default = {
         name = "agent-skills-nixpkgs";
         motd = "\n{202}agent-skills-nixpkgs{reset} — run {bold}menu{reset} to list commands.\n";
-        devshell.startup.skills-nudge.text = builtins.readFile ../nix/skills-nudge.sh;
         packages = [
           markdownSentencePerLinePkg
           plansPkg
