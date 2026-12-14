@@ -136,11 +136,11 @@
 
           # The same check `nix flake check ./sources/aggregated` runs, over the
           # root's copy of the aggregated repos, which the check above holds at
-          # the sub-flake's revs: consume them as a dev-shell skills source and
-          # build the reconcile app over every skill they expose.
+          # the sub-flake's revs: consume them as an aggregated skills source
+          # and verify every skill they expose resolves cleanly.
           aggregated-as-skills-source =
             let
-              devshell = inputs.agent-skills-nix.lib.mkDevshellSkillsFlake {
+              agg = inputs.agent-skills-nix.lib.mkAggregateSkillsFlake {
                 nixpkgs = inputs.nixpkgs;
                 systems = [ system ];
                 name = "aggregated-check";
@@ -156,8 +156,7 @@
             in
             pkgs.writeText "aggregated-as-skills-source" (
               builtins.toJSON {
-                packages = builtins.attrNames devshell.packages.${system};
-                reconcile = devshell.apps.${system}.reconcile.program;
+                packages = builtins.attrNames agg.packages.${system};
               }
             );
 

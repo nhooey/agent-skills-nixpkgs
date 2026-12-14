@@ -44,6 +44,5 @@ let
   };
 in
 {
-  reconcileScriptFor = authoring.reconcileScript;
   combinations.authoring = authoring;
 }

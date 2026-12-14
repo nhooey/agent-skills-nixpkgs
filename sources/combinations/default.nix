@@ -10,10 +10,9 @@
 # flake.nix exists only for standalone `?dir=sources/combinations` use.
 #
 # Per-item contract — each `<name>.nix` is `itemArgs -> {`
-#   reconcileScriptFor = system: "<shell snippet>";
-#   combinations       = { <name> = <mkCombination result>; };
+#   combinations = { <name> = <mkCombination result>; };
 # `}`, where the mkCombination result is system-parametric
-# (`{ packages; apps; reconcileScript; env; }`). `vendoredSources` is a
+# (`{ packages; env; }`). `vendoredSources` is a
 # name->source map (see authoring.nix); `skillSources` maps category-2 input
 # names to the live inputs (see families.nix), and `nix-skills` and
 # `git-skills` are passed on from it by name.
@@ -55,10 +54,4 @@ in
 {
   # Merge every combination's `combinations` attrset (disjoint named keys).
   combinations = lib.foldl' (acc: item: acc // item.combinations) { } items;
-
-  # Compose every combination's reconcile script for a given system into one
-  # shell snippet. Each combination owns a distinct reconcile appName, so running
-  # them in sequence is safe and idempotent.
-  reconcileScriptFor =
-    system: lib.concatStringsSep "\n" (map (item: item.reconcileScriptFor system) items);
 }

@@ -76,8 +76,6 @@
           nixpkgs.follows = "nixpkgs";
           systems.follows = "systems";
           flake-parts.follows = "flake-parts";
-          treefmt-nix.follows = "document-skills/treefmt-nix";
-          agent-skills-nix.follows = "agent-skills-nix";
         };
         document-skills.follows = "document-skills";
       };
@@ -114,14 +112,11 @@
         git-marshal.inputs = {
           systems.follows = "systems";
           flake-parts.follows = "flake-parts";
-          treefmt-nix.follows = "document-skills/treefmt-nix";
-          agent-skills-nix.follows = "agent-skills-nix";
         };
         git-worktree-manager.inputs = {
           systems.follows = "systems";
           flake-parts.follows = "flake-parts";
           treefmt-nix.follows = "document-skills/treefmt-nix";
-          agent-skills-nix.follows = "agent-skills-nix";
         };
       };
     };
@@ -164,9 +159,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
-        document-skills.follows = "document-skills";
       };
     };
     python-skills = {
@@ -194,7 +187,6 @@
       url = "github:nhooey/shell-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        nixpkgs-terminal-notifier.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "document-skills/treefmt-nix";
@@ -472,9 +464,8 @@
         };
 
         # Category 3 — kept OUT of `packages.<sys>`. Each combination is a
-        # system-parametric mkCombination result: `reconcileScript system`
-        # (declarative devShell installer), `apps.<sys>`, `env.<sys>` (a single
-        # home-manager package), and `packages.<sys>` (so the whole combination
+        # system-parametric mkCombination result: `env.<sys>` (a single
+        # home-manager package) and `packages.<sys>` (so the whole combination
         # is itself a valid `{ source = …; }`). Other repos import these directly.
         inherit (combos) combinations;
       };

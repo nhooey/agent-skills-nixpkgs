@@ -179,15 +179,13 @@
       packages = forSystems (system: aggregated.aggregatedFor "packages" system);
       legacyPackages = forSystems (system: aggregated.aggregatedFor "legacyPackages" system);
 
-      # Consume this flake as a dev-shell skills source, the way a repo's
-      # `skills-devshell/` sub-flake does, so `nix flake check` here fails if
-      # this face stops working as one (e.g. a locked repo rev that no longer
-      # evaluates under the pinned agent-skills-nix). Referencing the reconcile
-      # app builds it over every skill this face exposes.
+      # Consume this flake as an aggregated skills source so `nix flake check`
+      # here fails if this face stops working as one (e.g. a locked repo rev
+      # that no longer evaluates under the pinned agent-skills-nix).
       checks = forSystems (
         system:
         let
-          devshell = agent-skills-nix.lib.mkDevshellSkillsFlake {
+          agg = agent-skills-nix.lib.mkAggregateSkillsFlake {
             inherit nixpkgs;
             systems = [ system ];
             name = "aggregated-check";
@@ -197,8 +195,7 @@
         {
           as-skills-source = nixpkgs.legacyPackages.${system}.writeText "aggregated-as-skills-source" (
             builtins.toJSON {
-              packages = builtins.attrNames devshell.packages.${system};
-              reconcile = devshell.apps.${system}.reconcile.program;
+              packages = builtins.attrNames agg.packages.${system};
             }
           );
         }

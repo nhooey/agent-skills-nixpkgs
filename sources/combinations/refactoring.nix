@@ -35,6 +35,5 @@ let
   };
 in
 {
-  reconcileScriptFor = refactoring.reconcileScript;
   combinations.refactoring = refactoring;
 }
