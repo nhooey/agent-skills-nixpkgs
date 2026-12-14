@@ -49,6 +49,5 @@ let
   };
 in
 {
-  reconcileScriptFor = rust.reconcileScript;
   combinations.rust = rust;
 }

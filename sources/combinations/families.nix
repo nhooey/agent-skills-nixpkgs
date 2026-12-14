@@ -133,7 +133,5 @@ let
   };
 in
 {
-  reconcileScriptFor =
-    system: lib.concatStringsSep "\n" (lib.mapAttrsToList (_: c: c.reconcileScript system) families);
   combinations = families;
 }

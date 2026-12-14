@@ -30,6 +30,5 @@ let
   };
 in
 {
-  reconcileScriptFor = authoringWithGit.reconcileScript;
   combinations.authoring-with-git = authoringWithGit;
 }
