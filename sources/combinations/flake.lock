@@ -1173,32 +1173,6 @@
         "type": "github"
       }
     },
-    "humanizer": {
-      "inputs": {
-        "agent-skills-nix": [
-          "agent-skills-nix"
-        ],
-        "humanizer-src": "humanizer-src",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "dir": "pkgs/humanizer",
-        "lastModified": 1796320616,
-        "narHash": "sha256-wKgfInE1MmE/rqqA7W8BJVw8k5mw2VRkYzU2GNWFmiw=",
-        "owner": "nhooey",
-        "repo": "agent-skills-nixpkgs",
-        "rev": "21a42c8c6ee0142021d0a9577ada75ea6779fb4e",
-        "type": "github"
-      },
-      "original": {
-        "dir": "pkgs/humanizer",
-        "owner": "nhooey",
-        "repo": "agent-skills-nixpkgs",
-        "type": "github"
-      }
-    },
     "humanizer-src": {
       "flake": false,
       "locked": {
@@ -1337,10 +1311,11 @@
       "inputs": {
         "agent-skills-nix": "agent-skills-nix",
         "agent-stuff-src": "agent-stuff-src",
+        "anthropics-skills-src": "anthropics-skills-src",
         "citypaul-dotfiles-src": "citypaul-dotfiles-src",
         "coding-agent-skills": "coding-agent-skills",
         "git-skills": "git-skills",
-        "humanizer": "humanizer",
+        "humanizer-src": "humanizer-src",
         "leonardomso-rust-skills-src": "leonardomso-rust-skills-src",
         "low-level-dev-skills-src": "low-level-dev-skills-src",
         "mattpocock-skills-src": "mattpocock-skills-src",
@@ -1350,9 +1325,8 @@
         "rust-dev-skills-src": "rust-dev-skills-src",
         "rust-skills": "rust-skills",
         "skill-authoring-skills": "skill-authoring-skills",
-        "skill-creator": "skill-creator",
         "software-design-skills": "software-design-skills",
-        "superpowers": "superpowers",
+        "superpowers-src": "superpowers-src",
         "systems": "systems_19",
         "trailofbits-skills-src": "trailofbits-skills-src",
         "typescript-skills": "typescript-skills"
@@ -1425,32 +1399,6 @@
         "type": "github"
       }
     },
-    "skill-creator": {
-      "inputs": {
-        "agent-skills-nix": [
-          "agent-skills-nix"
-        ],
-        "anthropics-skills-src": "anthropics-skills-src",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "dir": "pkgs/skill-creator",
-        "lastModified": 1796320616,
-        "narHash": "sha256-wKgfInE1MmE/rqqA7W8BJVw8k5mw2VRkYzU2GNWFmiw=",
-        "owner": "nhooey",
-        "repo": "agent-skills-nixpkgs",
-        "rev": "21a42c8c6ee0142021d0a9577ada75ea6779fb4e",
-        "type": "github"
-      },
-      "original": {
-        "dir": "pkgs/skill-creator",
-        "owner": "nhooey",
-        "repo": "agent-skills-nixpkgs",
-        "type": "github"
-      }
-    },
     "software-design-skills": {
       "inputs": {
         "agent-skills-nix": [
@@ -1475,32 +1423,6 @@
       "original": {
         "owner": "nhooey",
         "repo": "software-design-skills",
-        "type": "github"
-      }
-    },
-    "superpowers": {
-      "inputs": {
-        "agent-skills-nix": [
-          "agent-skills-nix"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "superpowers-src": "superpowers-src"
-      },
-      "locked": {
-        "dir": "pkgs/superpowers",
-        "lastModified": 1796320616,
-        "narHash": "sha256-wKgfInE1MmE/rqqA7W8BJVw8k5mw2VRkYzU2GNWFmiw=",
-        "owner": "nhooey",
-        "repo": "agent-skills-nixpkgs",
-        "rev": "21a42c8c6ee0142021d0a9577ada75ea6779fb4e",
-        "type": "github"
-      },
-      "original": {
-        "dir": "pkgs/superpowers",
-        "owner": "nhooey",
-        "repo": "agent-skills-nixpkgs",
         "type": "github"
       }
     },

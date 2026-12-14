@@ -53,9 +53,9 @@ usage_bump_vendored() {
 Usage: skillspkgs bump-vendored INPUT...
 
 Move each INPUT, a vendored *-src input such as humanizer-src, to its
-newest commit in the root lock, then pin pkgs/flake.lock, every
-pkgs/<name>/flake.lock and sources/combinations/flake.lock that declares
-it to the same rev. Leaves the changed locks unstaged.
+newest commit in the root lock, then pin sources/combinations/flake.lock
+to the same rev when it declares that input. Leaves the changed locks
+unstaged.
 
 Options:
   -h, --help  Show this help
@@ -232,10 +232,10 @@ lock_dirs_declaring() {
 
 # Each lock under the current directory, a skillspkgs checkout, that
 # declares the vendored input $1 besides the root's, one directory per
-# line: pkgs/, each pkgs/<name>/ and sources/combinations/, whose
-# standalone face builds some vendored skills from their *-src inputs.
+# line: sources/combinations/, whose standalone face builds some vendored
+# skills from their *-src inputs.
 vendored_lock_dirs() {
-  lock_dirs_declaring "$1" pkgs pkgs/* sources/combinations
+  lock_dirs_declaring "$1" sources/combinations
 }
 
 # One "<input> <reference>" line for each input the sub-flake at $2 locks at
@@ -438,7 +438,7 @@ cmd_bump_vendored() {
       fi
     done <<<"$dirs"
   done
-  git status --short -- flake.lock 'pkgs/*flake.lock' sources/combinations/flake.lock
+  git status --short -- flake.lock sources/combinations/flake.lock
 }
 
 cmd_sync_aggregated() {

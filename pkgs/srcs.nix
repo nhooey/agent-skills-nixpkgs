@@ -1,8 +1,7 @@
 # The locked source of each vendored skill, keyed by its pkgs/<name>
-# directory, from a flake's `*-src` inputs. Both the root flake and the
-# standalone pkgs/flake.nix pass their inputs here, so the two can't name
-# different sources. It must name every pkgs/<name>/ directory: default.nix
-# forces `srcs.<name>` for each one it discovers.
+# directory, from the root flake's `*-src` inputs. It must name every
+# pkgs/<name>/ directory: default.nix forces `srcs.<name>` for each one it
+# discovers.
 inputs: {
   caveman = inputs.caveman-src;
   "clojure-skills" = inputs.clojure-skills-src;

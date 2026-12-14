@@ -2,10 +2,9 @@
 # self-contained under pkgs/<name>/. This file auto-discovers those subdirs and
 # folds their canonical `default.nix` modules into the vendored-category contract
 # consumed by the root flake (plain `import`, so it adds no `path:` input —
-# keeping Garnix happy when agent-skills-nixpkgs is consumed transitively) and by the
-# standalone pkgs/flake.nix face. Adding a vendored skill is a matter of dropping
-# a new pkgs/<name>/ directory (default.nix + flake.nix) and adding its source to
-# ./srcs.nix.
+# keeping Garnix happy when agent-skills-nixpkgs is consumed transitively).
+# Adding a vendored skill is a matter of dropping a new pkgs/<name>/default.nix
+# and adding its source to ./srcs.nix.
 #
 # Per-module contract — each pkgs/<name>/default.nix is
 #   { nixpkgs, agent-skills-nix, src } -> built // {
