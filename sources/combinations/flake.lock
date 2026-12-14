@@ -979,11 +979,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1797277852,
-        "narHash": "sha256-HdpLGhK7QnVP1f3B724JLW8LF/CKAmbCOLeYV3CgCyY=",
+        "lastModified": 1797279029,
+        "narHash": "sha256-PvGq0V5newug/zYJ3/2whut4CRsNJcAsV+V7N/XGbtg=",
         "owner": "nhooey",
         "repo": "git-skills",
-        "rev": "9771d936e3fb27369971d51b48d6966fc57421e9",
+        "rev": "6f6f29f179089588ac8ea1ca8b10fc0f9db938f4",
         "type": "github"
       },
       "original": {
