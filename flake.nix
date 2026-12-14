@@ -60,16 +60,17 @@
     # drift on their `passthru` contract — e.g. `flakeSkillName missing` at
     # `darwin-rebuild switch` time.
     # Each source repo below follows the shared infra inputs (systems /
-    # flake-parts) onto this flake's copies — which in turn follow
+    # flake-parts / devshell) onto this flake's copies — which in turn follow
     # agent-skills-nix's — so the lock keeps one node per infra flake instead
     # of one per source. The aggregated graph is otherwise dominated by
-    # duplicate nix-systems / flake-parts subtrees.
+    # duplicate nix-systems / flake-parts / devshell subtrees.
     coding-agent-skills = {
       url = "github:nhooey/coding-agent-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        devshell.follows = "devshell";
         treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         agent-plugins-nix.inputs = {
@@ -86,6 +87,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        devshell.follows = "devshell";
         treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
       };
@@ -96,6 +98,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        devshell.follows = "devshell";
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
@@ -105,18 +108,25 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        devshell.follows = "devshell";
         treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         agent-plugins-nix.follows = "coding-agent-skills/agent-plugins-nix";
         document-skills.follows = "document-skills";
+        # Keep `nixpkgs` un-overridden on Crane/Rust flakes (`git-marshal`,
+        # `git-worktree-manager`) so `craneLib.buildDepsOnly` stays cache-aligned.
         git-marshal.inputs = {
           systems.follows = "systems";
           flake-parts.follows = "flake-parts";
+          crane.follows = "coding-agent-skills/crane";
         };
         git-worktree-manager.inputs = {
           systems.follows = "systems";
           flake-parts.follows = "flake-parts";
+          devshell.follows = "devshell";
           treefmt-nix.follows = "document-skills/treefmt-nix";
+          crane.follows = "coding-agent-skills/crane";
+          cli-plugins.follows = "git-skills/git-marshal/cli-plugins";
         };
       };
     };
@@ -126,6 +136,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        devshell.follows = "devshell";
         treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
@@ -137,6 +148,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        devshell.follows = "devshell";
         treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
@@ -148,6 +160,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        devshell.follows = "devshell";
         treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
@@ -168,6 +181,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        devshell.follows = "devshell";
         treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
@@ -179,6 +193,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        devshell.follows = "devshell";
         treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
       };
@@ -189,6 +204,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        devshell.follows = "devshell";
         treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
@@ -210,6 +226,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        devshell.follows = "devshell";
         treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
@@ -221,6 +238,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        devshell.follows = "devshell";
         treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
@@ -232,6 +250,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        devshell.follows = "devshell";
         treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
@@ -243,6 +262,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
+        devshell.follows = "devshell";
         treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
