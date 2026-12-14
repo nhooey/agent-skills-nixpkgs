@@ -10,31 +10,21 @@ The build/install/uninstall/preview/reap logic lives in [`nhooey/agent-skills-ni
 
 ## Category 1 — vendored third-party wrappers (`pkgs/`)
 
-Each subdirectory under `pkgs/` is a thin wrapper that:
+Each subdirectory under `pkgs/` is a thin Nix wrapper (`default.nix`) that:
 
-- Pins an upstream repo whose authors don't ship a Nix flake.
-- Delegates the skill build + install/uninstall/preview/reap apps to `agent-skills-nix` via `lib.mkSkillFlake`.
-- Can be installed independently as a standalone flake — no aggregation step required.
+- Consumes a `flake = false` upstream input pinned in the root `flake.lock`.
+- Delegates the skill build to `agent-skills-nix` via `lib.mkSkillFlake` or `lib.mkAllSkillsFlake`.
+- Is folded into the root flake's `packages.<system>` and `packages.<system>.catalog` through [`pkgs/default.nix`](./pkgs/default.nix).
 
 See [`pkgs/README.md`](./pkgs/README.md) for the wrapper charter, the wrapper template, and pinning rules. That subdirectory is wrappers-only.
 
 ### Quick start
 
-#### Imperative install (*without* Nix Flakes)
+#### Build a skill derivation from the root flake
 
 ```bash
-nix run github:nhooey/agent-skills-nixpkgs?dir=pkgs/humanizer#install
-```
-
-That symlinks the skill into `~/.claude/skills/humanizer/`, registers a per-user GC root so the store path won't be garbage-collected, and writes an entry into `~/.claude/skills/.flake-skills-lock.json`. Other apps available per skill (from `agent-skills-nix`):
-
-```bash
-nix run github:nhooey/agent-skills-nixpkgs?dir=pkgs/humanizer            # preview (read-only, default)
-nix run github:nhooey/agent-skills-nixpkgs?dir=pkgs/humanizer#install    # install (symlink + GC root)
-nix run github:nhooey/agent-skills-nixpkgs?dir=pkgs/humanizer#install -- --profile  # via nix profile
-nix run github:nhooey/agent-skills-nixpkgs?dir=pkgs/humanizer#uninstall  # remove
-nix run github:nhooey/agent-skills-nixpkgs?dir=pkgs/humanizer#reap       # clean up dead managed entries
-nix build github:nhooey/agent-skills-nixpkgs?dir=pkgs/humanizer          # produce ./result
+nix build github:nhooey/agent-skills-nixpkgs#agent-skill-blader-humanizer
+nix build github:nhooey/agent-skills-nixpkgs#catalog
 ```
 
 #### Declarative install via home-manager (with Nix Flakes)
@@ -43,9 +33,8 @@ nix build github:nhooey/agent-skills-nixpkgs?dir=pkgs/humanizer          # produ
 {
   inputs = {
     agent-skills-nixpkgs.url = "github:nhooey/agent-skills-nixpkgs";
-    humanizer.url = "github:nhooey/agent-skills-nixpkgs?dir=pkgs/humanizer";
   };
-  outputs = { agent-skills-nixpkgs, humanizer, ... }: {
+  outputs = { agent-skills-nixpkgs, ... }: {
     homeConfigurations.<name> = home-manager.lib.homeManagerConfiguration {
       modules = [
         agent-skills-nixpkgs.homeManagerModules.default
@@ -53,7 +42,7 @@ nix build github:nhooey/agent-skills-nixpkgs?dir=pkgs/humanizer          # produ
           programs.agent-skills = {
             enable = true;
             skills = [
-              humanizer.packages.${pkgs.stdenv.hostPlatform.system}.default
+              agent-skills-nixpkgs.packages.${pkgs.stdenv.hostPlatform.system}.agent-skill-blader-humanizer
             ];
           };
         })

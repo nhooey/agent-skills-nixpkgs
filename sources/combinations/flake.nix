@@ -3,12 +3,11 @@
 
   # Standalone `?dir=sources/combinations` face. The root flake never reads this
   # — it plain-`import`s ./default.nix, passing the in-memory `vendored.sources`
-  # slice directly. This face IS consumed transitively (git-skills pulls it as a
-  # single input), so every input must be independently fetchable: the three
-  # category-1 skill sources are pulled as their own `github:?dir=pkgs/*` faces,
-  # NOT a relative `path:../../pkgs` input — a relative path is dropped from the
-  # archived closure under `?dir=`/transitive consumption and fails on isolated
-  # builders like Garnix (see nix-skills nix-garnix-ci skill, `[path-inputs]`).
+  # slice directly. This face IS consumed transitively, so every input must be
+  # independently fetchable: vendored skill sources are pulled as `flake = false`
+  # upstream inputs and built via plain `import ../../pkgs/<name>`, NOT a relative
+  # `path:` input — a relative path is dropped from the archived closure under
+  # `?dir=`/transitive consumption and fails on isolated builders like Garnix.
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     systems.url = "github:nix-systems/default";
@@ -72,35 +71,22 @@
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
-    humanizer = {
-      url = "github:nhooey/agent-skills-nixpkgs?dir=pkgs/humanizer";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        agent-skills-nix.follows = "agent-skills-nix";
-      };
-    };
-    skill-creator = {
-      url = "github:nhooey/agent-skills-nixpkgs?dir=pkgs/skill-creator";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        agent-skills-nix.follows = "agent-skills-nix";
-      };
-    };
-    superpowers = {
-      url = "github:nhooey/agent-skills-nixpkgs?dir=pkgs/superpowers";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        agent-skills-nix.follows = "agent-skills-nix";
-      };
-    };
-    # Single-skill vendored sources, built here through their pkgs/<name>
+    # Vendored skill sources, built here through their pkgs/<name>
     # module (a plain `import` of a file in this repo, not a `path:` input).
     agent-stuff-src = {
       url = "github:mitsuhiko/agent-stuff";
       flake = false;
     };
+    anthropics-skills-src = {
+      url = "github:anthropics/skills";
+      flake = false;
+    };
     citypaul-dotfiles-src = {
       url = "github:citypaul/.dotfiles";
+      flake = false;
+    };
+    humanizer-src = {
+      url = "github:blader/humanizer";
       flake = false;
     };
     leonardomso-rust-skills-src = {
@@ -119,6 +105,10 @@
       url = "github:saizul/rust-dev-skills";
       flake = false;
     };
+    superpowers-src = {
+      url = "github:obra/superpowers";
+      flake = false;
+    };
     trailofbits-skills-src = {
       url = "github:trailofbits/skills";
       flake = false;
@@ -130,9 +120,6 @@
       nixpkgs,
       systems,
       agent-skills-nix,
-      humanizer,
-      skill-creator,
-      superpowers,
       ...
     }@inputs:
     let
@@ -161,13 +148,13 @@
             ;
         };
         vendoredSources = {
-          humanizer = humanizer;
+          humanizer = vendored "humanizer" inputs.humanizer-src;
           "leonardomso-rust-skills" = vendored "leonardomso-rust-skills" inputs.leonardomso-rust-skills-src;
           "low-level-dev-skills" = vendored "low-level-dev-skills" inputs.low-level-dev-skills-src;
           mattpocock = vendored "mattpocock" inputs.mattpocock-skills-src;
           "rust-dev-skills" = vendored "rust-dev-skills" inputs.rust-dev-skills-src;
-          "skill-creator" = skill-creator;
-          superpowers = superpowers;
+          "skill-creator" = vendored "skill-creator" inputs.anthropics-skills-src;
+          superpowers = vendored "superpowers" inputs.superpowers-src;
           trailofbits = vendored "trailofbits" inputs.trailofbits-skills-src;
           "typescript-strict" = vendored "typescript-strict" inputs.citypaul-dotfiles-src;
           "update-changelog" = vendored "update-changelog" inputs.agent-stuff-src;

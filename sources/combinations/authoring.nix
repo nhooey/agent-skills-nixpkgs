@@ -5,8 +5,9 @@
 #
 # `vendoredSources` is an attrset (skill-name -> a `{ packages.<sys> = …; }`
 # source) supplied by the caller — the root flake passes its in-memory
-# `vendored.sources`; the standalone `?dir=` face passes three `github:?dir=pkgs/*`
-# faces. `nix-skills` is the live category-2 input; `nixSkillNames` cherry-picks
+# `vendored.sources`; the standalone `?dir=sources/combinations` face builds
+# each vendored source from its `*-src` input via `pkgs/<name>/default.nix`.
+# `nix-skills` is the live category-2 input; `nixSkillNames` cherry-picks
 # from it, and a splicing combination may narrow it.
 {
   nixpkgs,

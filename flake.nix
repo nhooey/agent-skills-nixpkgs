@@ -11,11 +11,11 @@
   # adding a skill is mostly a matter of dropping in a new file or directory.
   # 1. VENDORED third-party skills — upstream ships no Nix flake, so we package
   #    them here from `flake = false` `*-src` inputs. Each skill is self-contained
-  #    under pkgs/<name>/: a canonical `default.nix` (build + category contract),
-  #    a thin `flake.nix` standalone `?dir=pkgs/<name>` face, and (superpowers)
-  #    `packs.nix`. pkgs/default.nix auto-discovers and folds them; the root passes
-  #    each skill's locked source via the `srcs` map below. Per-skill packages land
-  #    in `packages.<sys>` under `agent-skill-<name>`.
+  #    under pkgs/<name>/: a canonical `default.nix` (build + category contract)
+  #    and (superpowers / daymade) `packs.nix`. pkgs/default.nix auto-discovers
+  #    and folds them; the root passes each skill's locked source via the `srcs`
+  #    map below. Per-skill packages land in `packages.<sys>` under
+  #    `agent-skill-<name>`.
   # 2. AGGREGATED first-party repos — they ship their own flake; we merge
   #    their `packages` / `legacyPackages` in (sources/aggregated/). To add
   #    one, drop in a single input block: every input not listed in
@@ -33,8 +33,8 @@
   # Why the root imports each category's `default.nix` as plain Nix (not `path:` /
   # `?dir=` sub-flake inputs): Garnix's evaluator rejects `path:` flake inputs when
   # this flake is consumed transitively (e.g. from nur-packages). The standalone
-  # sub-flakes under `pkgs/flake.nix`, `pkgs/*/flake.nix`, and `sources/*/flake.nix`
-  # remain on disk for direct `github:nhooey/agent-skills-nixpkgs?dir=<path>` consumption.
+  # sub-flakes under `sources/*/flake.nix` remain on disk for direct
+  # `github:nhooey/agent-skills-nixpkgs?dir=sources/<category>` consumption.
   inputs = {
     # ---- infrastructure ----
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
