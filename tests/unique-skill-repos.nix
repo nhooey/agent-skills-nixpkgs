@@ -1,11 +1,9 @@
-# Checks that flake.lock and sources/aggregated/flake.lock contain no
-# duplicate skill repository nodes, and unit-tests the checker against
-# positive and negative lock fixtures.
+# Checks that flake.lock contains no duplicate skill repository nodes, and
+# unit-tests the checker against positive and negative lock fixtures.
 {
   pkgs,
   rootLockPath,
   rootSkillInputs,
-  aggregatedLockPath,
 }:
 let
   inherit (pkgs) lib;
@@ -16,25 +14,6 @@ let
     lock = rootLock;
     skillInputs = rootSkillInputs;
   });
-
-  aggregatedProblems =
-    if builtins.pathExists aggregatedLockPath then
-      let
-        subLock = lib.importJSON aggregatedLockPath;
-        subSkillInputs = builtins.attrNames (
-          builtins.removeAttrs subLock.nodes.root.inputs [
-            "nixpkgs"
-            "systems"
-            "agent-skills-nix"
-          ]
-        );
-      in
-      map (p: "sources/aggregated/flake.lock: ${p}") (findDuplicateSkillRepos {
-        lock = subLock;
-        skillInputs = subSkillInputs;
-      })
-    else
-      [ ];
 
   # Synthetic fixtures for unit-testing the checker.
   cleanLock = {
@@ -122,7 +101,7 @@ let
       !(builtins.any (lib.hasInfix "github:nhooey/coding-agent-skills") aliasResult)
     ) "unit test failed: duplicate owner/repo alias lock was not rejected";
 
-  problems = rootProblems ++ aggregatedProblems ++ unitTestProblems;
+  problems = rootProblems ++ unitTestProblems;
 in
 pkgs.runCommand "unique-skill-repos" { } (
   if problems == [ ] then

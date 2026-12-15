@@ -6,8 +6,8 @@
   # =====================================================================
   # `pkgs/` holds the things we build (category 1); `sources/` holds how we
   # aggregate and combine (categories 2 and 3). The root `import`s each category's
-  # `default.nix` as plain Nix; a sibling flake.{nix,lock} provides a standalone
-  # `?dir=` face. The vendored/combinations folds auto-discover their members, so
+  # `default.nix` as plain Nix so every skill input is pinned once in the root
+  # `flake.lock`. The vendored/combinations folds auto-discover their members, so
   # adding a skill is mostly a matter of dropping in a new file or directory.
   # 1. VENDORED third-party skills — upstream ships no Nix flake, so we package
   #    them here from `flake = false` `*-src` inputs. Each skill is self-contained
@@ -32,9 +32,8 @@
   #
   # Why the root imports each category's `default.nix` as plain Nix (not `path:` /
   # `?dir=` sub-flake inputs): Garnix's evaluator rejects `path:` flake inputs when
-  # this flake is consumed transitively (e.g. from nur-packages). The standalone
-  # sub-flakes under `sources/*/flake.nix` remain on disk for direct
-  # `github:nhooey/agent-skills-nixpkgs?dir=sources/<category>` consumption.
+  # this flake is consumed transitively (e.g. from nur-packages), and keeping a
+  # single root `flake.lock` avoids maintaining duplicate category locks.
   inputs = {
     # ---- infrastructure ----
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -402,10 +401,8 @@
         "younes-io-agent-skills-src"
       ];
 
-      # The three source categories, each in its own subdirectory under
-      # ./sources/. The root imports each subdir's `default.nix` as plain Nix (no
-      # `path:` inputs — see the header comment); each subdir's sibling
-      # flake.{nix,lock} is for standalone `?dir=sources/<cat>` consumption only.
+      # The three source categories: the root imports each subdir's `default.nix`
+      # as plain Nix (no `path:` inputs — see the header comment).
       vendored = import ./pkgs {
         inherit nixpkgs agent-skills-nix;
         # Locked sources keyed by pkgs/<name> dir; each module slices its own

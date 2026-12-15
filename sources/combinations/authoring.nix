@@ -4,9 +4,7 @@
 # `name` is the distinct reconcile-ownership appName.
 #
 # `vendoredSources` is an attrset (skill-name -> a `{ packages.<sys> = …; }`
-# source) supplied by the caller — the root flake passes its in-memory
-# `vendored.sources`; the standalone `?dir=sources/combinations` face builds
-# each vendored source from its `*-src` input via `pkgs/<name>/default.nix`.
+# source) supplied by the root flake from its in-memory `vendored.sources`.
 # `nix-skills` is the live category-2 input; `nixSkillNames` cherry-picks
 # from it, and a splicing combination may narrow it.
 {

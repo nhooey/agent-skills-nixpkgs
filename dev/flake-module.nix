@@ -66,65 +66,8 @@
           name: combination: pkgs.lib.nameValuePair "combination-${name}" combination.env.${system}
         ) combos.combinations)
         // {
-          # `sources/aggregated/flake.{nix,lock}` is a second copy of the
-          # category-2 inputs (see its header), and bumping the root's lock
-          # leaves its lock behind. A stale rev there can stop evaluating under
-          # the `agent-skills-nix` it pins while the root still works. Fail if it
-          # declares a different repo set or locks any of them (or
-          # `agent-skills-nix`) at a different rev than the root; its own
-          # `nix flake check` then evaluates it as a skills source.
-          aggregated-subflake-in-sync =
-            let
-              inherit (pkgs) lib;
-              rootLock = lib.importJSON ../flake.lock;
-              subLock = lib.importJSON ../sources/aggregated/flake.lock;
-              # A `follows` input is a path list, not a node name; it pins nothing.
-              revOf =
-                lock: name:
-                let
-                  node = lock.nodes.root.inputs.${name} or null;
-                in
-                if builtins.isString node then lock.nodes.${node}.locked.rev else null;
-              rootRepos = builtins.attrNames (builtins.removeAttrs rootInputs infrastructureInputs);
-              subRepos = builtins.attrNames (
-                builtins.removeAttrs subLock.nodes.root.inputs [
-                  "nixpkgs"
-                  "systems"
-                  "agent-skills-nix"
-                ]
-              );
-              missing = lib.subtractLists subRepos rootRepos;
-              extra = lib.subtractLists rootRepos subRepos;
-              drifted = builtins.filter (n: revOf rootLock n != revOf subLock n) (
-                [ "agent-skills-nix" ] ++ lib.intersectLists rootRepos subRepos
-              );
-              problems =
-                map (n: "missing from sources/aggregated: ${n}") missing
-                ++ map (n: "not aggregated by the root: ${n}") extra
-                ++ map (
-                  n:
-                  "${n}: root locks ${toString (revOf rootLock n)}, sources/aggregated locks ${toString (revOf subLock n)}"
-                ) drifted;
-            in
-            pkgs.runCommand "aggregated-subflake-in-sync" { } (
-              if problems == [ ] then
-                "touch $out"
-              else
-                ''
-                  cat >&2 <<'EOF'
-                  sources/aggregated/flake.{nix,lock} has drifted from the root flake:
-                    ${lib.concatStringsSep "\n  " problems}
-                  Declare the same repos in both, then update both locks together
-                  (for example with `nix-flake-bump-cascade` or `nix flake update` in `sources/aggregated`).
-                  EOF
-                  exit 1
-                ''
-            );
-
-          # The same check `nix flake check ./sources/aggregated` runs, over the
-          # root's copy of the aggregated repos, which the check above holds at
-          # the sub-flake's revs: consume them as an aggregated skills source
-          # and verify every skill they expose resolves cleanly.
+          # Consume the root's copy of the aggregated repos as an aggregated
+          # skills source and verify every skill they expose resolves cleanly.
           aggregated-as-skills-source =
             let
               agg = inputs.agent-skills-nix.lib.mkAggregateSkillsFlake {
@@ -153,7 +96,6 @@
             rootSkillInputs =
               builtins.attrNames (builtins.removeAttrs rootInputs infrastructureInputs)
               ++ builtins.filter (pkgs.lib.hasSuffix "-src") (builtins.attrNames rootInputs);
-            aggregatedLockPath = ../sources/aggregated/flake.lock;
           };
 
           home-manager-module = import ../tests/home-manager-module.nix { inherit pkgs; };
