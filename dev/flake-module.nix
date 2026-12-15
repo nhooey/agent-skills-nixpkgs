@@ -90,7 +90,7 @@
               }
             );
 
-          unique-skill-repos = import ../tests/unique-skill-repos.nix {
+          unique-skill-repos = import ../tests/unit/unique-skill-repos.nix {
             inherit pkgs;
             rootLockPath = ../flake.lock;
             rootSkillInputs =
@@ -98,24 +98,24 @@
               ++ builtins.filter (pkgs.lib.hasSuffix "-src") (builtins.attrNames rootInputs);
           };
 
-          home-manager-module = import ../tests/home-manager-module.nix { inherit pkgs; };
+          home-manager-module = import ../tests/unit/home-manager-module.nix { inherit pkgs; };
 
-          claude-ai-skill-zips = import ../tests/claude-ai-skill-zips.nix {
+          claude-ai-skill-zips = import ../tests/unit/claude-ai-skill-zips.nix {
             inherit pkgs;
             claudeAiSkillZips = self.packages.${system}.claude-ai-skill-zips;
           };
 
-          catalog = import ../tests/catalog.nix {
+          catalog = import ../tests/unit/catalog.nix {
             inherit pkgs;
             inherit (self.packages.${system}) catalog;
           };
 
           # The skill folders the base combination installs, which every family
-          # includes, against the list in `tests/combination-base-skills.txt`.
+          # includes, against the list in `tests/fixtures/combination-base-skills.txt`.
           combination-base-skills = pkgs.runCommand "combination-base-skills" {
             installed = combos.combinations.base.env.${system};
-            expected = ../tests/combination-base-skills.txt;
-          } (builtins.readFile ../tests/combination-base-skills.sh);
+            expected = ../tests/fixtures/combination-base-skills.txt;
+          } (builtins.readFile ../tests/integration/combination-base-skills.sh);
 
           plans =
             pkgs.runCommand "plans-check"
@@ -123,7 +123,7 @@
                 src = pkgs.lib.fileset.toSource {
                   root = ../.;
                   fileset = pkgs.lib.fileset.unions [
-                    ../agents/plans
+                    ../plans
                     ../.agents/skills/software-design-declarative-plan-graph.preferences.md
                   ];
                 };

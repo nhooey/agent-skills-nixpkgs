@@ -8,7 +8,7 @@ touches: [sources/combinations/authoring.nix, sources/combinations/authoring-wit
 
 ## Observed state
 
-`sources/combinations/authoring.nix` and `sources/combinations/authoring-with-git.nix` remain exported even though the [survey](../../../reports/2026-11-20-skills-devshell-survey.md) found no consumers.
+`pkgs/combinations/authoring.nix` and `pkgs/combinations/authoring-with-git.nix` remain exported even though the [survey](../../../docs/notes/2026-11-20-skills-devshell-survey.md) found no consumers.
 
 ## Desired state
 

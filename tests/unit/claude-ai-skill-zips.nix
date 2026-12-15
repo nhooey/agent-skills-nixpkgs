@@ -8,7 +8,7 @@
   claudeAiSkillZips,
 }:
 let
-  mkClaudeAiSkillZips = import ../lib/mk-claude-ai-skill-zips.nix;
+  mkClaudeAiSkillZips = import ../../lib/mk-claude-ai-skill-zips.nix;
 
   linkedGuide = pkgs.writeText "guide.md" "linked guide\n";
 
@@ -91,7 +91,7 @@ pkgs.runCommand "claude-ai-skill-zips-test"
     nativeBuildInputs = [ pkgs.python3 ];
   }
   ''
-    python3 ${./verify-claude-ai-skill-zips.py} \
+    python3 ${../helpers/verify-claude-ai-skill-zips.py} \
       --v1-list ${v1List} \
       --v1-attrset ${v1Attrset} \
       --v1-reversed ${v1Reversed} \

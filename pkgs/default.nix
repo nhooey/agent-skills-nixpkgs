@@ -22,7 +22,9 @@ let
   inherit (nixpkgs) lib;
 
   entries = builtins.readDir ./.;
-  dirs = lib.filter (name: entries.${name} == "directory") (builtins.attrNames entries);
+  dirs = lib.filter (name: entries.${name} == "directory" && name != "combinations") (
+    builtins.attrNames entries
+  );
 
   modules = lib.listToAttrs (
     map (name: {

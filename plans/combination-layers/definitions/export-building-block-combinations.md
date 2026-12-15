@@ -8,7 +8,7 @@ touches: [sources/combinations/families.nix, sources/combinations/flake.nix, tes
 ## Observed state
 
 `inputBumping`, `shippedDefaults`, and `changelogs` are private `let` bindings inside `sources/combinations/families.nix`, and the other shared skill sets are not exported as standalone combinations.
-See the [survey](../../../reports/2026-11-20-skills-devshell-survey.md).
+See the [survey](../../../docs/notes/2026-11-20-skills-devshell-survey.md).
 
 ## Desired state
 

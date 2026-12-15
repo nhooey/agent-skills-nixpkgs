@@ -3,8 +3,8 @@
 A Nix aggregator for [Claude Code Agent Skills](https://docs.claude.com/), packaged across three categories:
 
 1. **Vendored third-party skills** (`pkgs/`) — upstream repos that don't ship a Nix flake, wrapped here.
-2. **Aggregated first-party repos** (`sources/aggregated/`) — `nhooey` repos that ship their own flake, merged in.
-3. **Combinations** (`sources/combinations/`) — curated unions of skills already provided by (1) and (2).
+2. **Aggregated first-party repos** (`pkgs/aggregated.nix`) — `nhooey` repos that ship their own flake, merged in.
+3. **Combinations** (`pkgs/combinations/`) — curated unions of skills already provided by (1) and (2).
 
 The build/install/uninstall/preview/reap logic lives in [`nhooey/agent-skills-nix`](https://github.com/nhooey/agent-skills-nix); this repo wires it together.
 
@@ -54,7 +54,7 @@ nix build github:nhooey/agent-skills-nixpkgs#catalog
 
 The home-manager module symlinks every skill listed in `programs.agent-skills.skills` into `programs.agent-skills.target` (default `~/.claude/skills`).
 
-## Category 2 — aggregated first-party repos (`sources/aggregated/`)
+## Category 2 — aggregated first-party repos (`pkgs/aggregated.nix`)
 
 Unlike category 1, these are `nhooey` repos that **ship their own Nix flake**. `agent-skills-nixpkgs` aggregates them by merging each repo's `packages` / `legacyPackages` into its own outputs, so that
 
@@ -88,11 +88,13 @@ After editing, run `nix flake lock` at the repo root so `flake.lock` pins the ne
 
 Use `nix-flake-bump-cascade` to bump aggregated skill inputs across `flake.lock` and downstream consumers such as `nur-packages`.
 
-## Category 3 — combinations (`sources/combinations/`)
+## Category 3 — combinations (`pkgs/combinations/`)
 
-Curated unions of skills already provided by categories 1 and 2, built via `agent-skills-nix.lib.mkCombination` in `sources/combinations/<name>.nix`. Each combination is exposed under its own `combinations.<name>` output and is deliberately kept **out** of `packages.<sys>`. Other repos can import a combination directly, or use it as a `{ source = …; }` member of a larger combination.
+Curated unions of skills already provided by categories 1 and 2, built via `agent-skills-nix.lib.mkCombination` in `pkgs/combinations/<name>.nix`.
+Each combination is exposed under its own `combinations.<name>` output and is deliberately kept **out** of `packages.<sys>`.
+Other repos can import a combination directly, or use it as a `{ source = …; }` member of a larger combination.
 
-[`sources/combinations/families.nix`](./sources/combinations/families.nix) holds one combination per repository family, each built on `base`:
+[`pkgs/combinations/families.nix`](./pkgs/combinations/families.nix) holds one combination per repository family, each built on `base`:
 
 | Combination                        | Adds to `base`                                                                                                  |
 | ---------------------------------- | --------------------------------------------------------------------------------------------------------------- |

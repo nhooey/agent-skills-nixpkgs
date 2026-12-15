@@ -10,6 +10,6 @@
 pkgs.runCommand "skills-catalog-test" {
   inherit catalog;
   storeDir = builtins.storeDir;
-  checkJq = ./catalog-check.jq;
+  checkJq = ../helpers/catalog-check.jq;
   nativeBuildInputs = [ pkgs.jq ];
-} (builtins.readFile ./catalog-check.sh)
+} (builtins.readFile ../helpers/catalog-check.sh)
