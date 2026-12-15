@@ -86,19 +86,13 @@ Every flake **input** that isn't listed in `infrastructureInputs` (the inputs th
 
 After editing, run `nix flake lock` in each directory so both `flake.lock` files pin the new input.
 
-Both locks must also pin each repo (and `agent-skills-nix`) at the same rev: the root's `checks.<system>.aggregated-subflake-in-sync` fails when the sub-flake declares a different repo set or has drifted. `skillspkgs sync-aggregated` pins the sub-flake to the root's revs. The sub-flake's own `nix flake check` evaluates it as a dev-shell skills source. The root `nix flake check` runs the same check over the root's copy of the aggregated repos (`checks.<system>.aggregated-as-skills-source`); `skillspkgs check-aggregated` runs it on the sub-flake itself, against its own lock.
+Both locks must also pin each repo (and `agent-skills-nix`) at the same rev: the root's `checks.<system>.aggregated-subflake-in-sync` fails when the sub-flake declares a different repo set or has drifted.
+The sub-flake's own `nix flake check` (`nix flake check ./sources/aggregated`) evaluates it as a dev-shell skills source against its own lock, and the root `nix flake check` runs the same check over the root's copy of the aggregated repos (`checks.<system>.aggregated-as-skills-source`).
 
 ### Bumping aggregated repos
 
-```bash
-skillspkgs bump-chain -m "Brings in the PR watcher's ask-once answers." \
-  --devshell ~/src/my-project/skills-devshell \
-  git-skills nix-skills
-```
-
-`skillspkgs bump-chain` moves each named repo to its newest commit in both locks and builds every `agent-skills-nhooey-*-all` package. It then merges one PR here for all of them, and one in `nur-packages` that moves its `skillspkgs` lock.
-
-A project's skills dev shell pins skill repos in its own lock rather than through `agent-skills-nixpkgs`, so a skill installed only there, such as `nix-flakes`, never changes with the chain. Each `--devshell` directory, or each one in the colon-separated `SKILLS_DEVSHELLS`, gets the named repos it declares updated too: through a merged PR when its repo has an `origin` remote, and as a commit on its current branch when it doesn't.
+Use `nix-flake-bump-cascade` to bump aggregated skill inputs across the root `flake.lock`, `sources/aggregated/flake.lock`, and downstream consumers such as `nur-packages`.
+Update both locks in the same commit when bumping manually so `checks.<system>.aggregated-subflake-in-sync` stays green.
 
 ### Why the input is declared twice
 
@@ -138,12 +132,11 @@ Composable language layers sit beside the family combinations and omit `base` so
 
 `nix develop` enters the dev shell and reconciles the skills `.agents/skills.yaml` declares when `agent-skills-catalog-reconcile` is installed (or prints a sync hint otherwise). It carries these commands; `menu` lists them:
 
-| Command        | What it does                                                                 |
-|----------------|------------------------------------------------------------------------------|
-| `check`        | Run `nix flake check`                                                        |
-| `skillspkgs`   | Bump skill inputs and keep the locks in step; `skillspkgs --help` lists them |
-| `fmt`          | Format the tree with treefmt                                                 |
-| `update-flake` | Update all flake inputs and rewrite `flake.lock`                             |
+| Command        | What it does                                     |
+|----------------|--------------------------------------------------|
+| `check`        | Run `nix flake check`                            |
+| `fmt`          | Format the tree with treefmt                     |
+| `update-flake` | Update all flake inputs and rewrite `flake.lock` |
 
 ## How it relates to other repos
 

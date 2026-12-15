@@ -17,14 +17,6 @@
   perSystem =
     { pkgs, system, ... }:
     let
-      # `scripts/skillspkgs` as a command; `nix`, `git`, and `gh` come from
-      # the user's own PATH, as they do for the rest of their work.
-      skillspkgs-tool = pkgs.writeShellApplication {
-        name = "skillspkgs";
-        runtimeInputs = [ pkgs.jq ];
-        text = builtins.readFile ../scripts/skillspkgs;
-      };
-
       markdownSentencePerLinePkg = inputs.document-skills.packages.${system}.markdown-sentence-per-line;
 
       plansPkg = inputs.declarative-plans.packages.${system}.plans;
@@ -58,11 +50,6 @@
           }
 
           # maintenance
-          {
-            category = "maintenance";
-            package = skillspkgs-tool;
-            help = "Bump skill inputs and keep the sources/aggregated lock in step (skillspkgs --help)";
-          }
           {
             category = "maintenance";
             name = "update-flake";
@@ -127,8 +114,8 @@
                   cat >&2 <<'EOF'
                   sources/aggregated/flake.{nix,lock} has drifted from the root flake:
                     ${lib.concatStringsSep "\n  " problems}
-                  Declare the same repos in both, then pin the sub-flake to the root's revs
-                  by running `skillspkgs sync-aggregated` in the dev shell.
+                  Declare the same repos in both, then update both locks together
+                  (for example with `nix-flake-bump-cascade` or `nix flake update` in `sources/aggregated`).
                   EOF
                   exit 1
                 ''
@@ -187,30 +174,6 @@
             installed = combos.combinations.base.env.${system};
             expected = ../tests/combination-base-skills.txt;
           } (builtins.readFile ../tests/combination-base-skills.sh);
-
-          # Lint `scripts/skillspkgs` and unit-test its pure functions.
-          skillspkgs-tool =
-            pkgs.runCommand "skillspkgs-tool-test"
-              {
-                src = pkgs.lib.fileset.toSource {
-                  root = ../.;
-                  fileset = pkgs.lib.fileset.unions [
-                    ../scripts/skillspkgs
-                    ../tests/skillspkgs.bats
-                  ];
-                };
-                nativeBuildInputs = [
-                  pkgs.bats
-                  pkgs.jq
-                  pkgs.shellcheck
-                ];
-              }
-              ''
-                cd $src
-                shellcheck --external-sources scripts/skillspkgs tests/skillspkgs.bats
-                bats tests/skillspkgs.bats
-                touch $out
-              '';
 
           plans =
             pkgs.runCommand "plans-check"

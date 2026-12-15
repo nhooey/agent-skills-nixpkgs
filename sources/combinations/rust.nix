@@ -12,7 +12,7 @@
 let
   rust = agent-skills-nix.lib.mkCombination {
     inherit nixpkgs systems;
-    name = "skillspkgs-rust";
+    name = "agent-skills-nixpkgs-rust";
     envName = "agent-skills-rust";
     packagePrefix = "agent-skill-";
     sources = [
