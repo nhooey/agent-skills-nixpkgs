@@ -68,14 +68,13 @@ Some upstreams ship many skills in one repo (`daymade`, `superpowers`, `trailofb
 ## Pinning rules
 
 - The `<skill>-src` url names only `github:<owner>/<repo>`, with no rev. The lockfile pins the commit (`rev` and `narHash`); a rev in the url as well would double-pin and make the lock a no-op.
-- The source is locked in the root `flake.lock`, and in `sources/combinations/flake.lock` when the combinations face also builds the skill from its `*-src` input.
-  Bump them together in the same commit (for example with `nix-flake-bump-cascade`).
+- The source is locked in the root `flake.lock`.
   One PR per wrapper.
 
 ## Computing the hash
 
 `nix flake lock` does it for you the first time.
-To bump a vendored input, run `nix flake update <skill>-src` (or `nix-flake-bump-cascade`) and keep `sources/combinations/flake.lock` pinned to the same rev when it also declares the source.
+To bump a vendored input, run `nix flake update <skill>-src` (or `nix-flake-bump-cascade`).
 
 ## Review
 

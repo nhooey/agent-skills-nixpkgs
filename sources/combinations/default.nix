@@ -6,8 +6,7 @@
 # (authoring.nix, …) — adding a combination is a matter of dropping a new
 # `<name>.nix` file beside this one, no edits here.
 #
-# Imported as a plain Nix file by the root flake — NOT a flake input. The sibling
-# flake.nix exists only for standalone `?dir=sources/combinations` use.
+# Imported as a plain Nix file by the root flake — NOT a flake input.
 #
 # Per-item contract — each `<name>.nix` is `itemArgs -> {`
 #   combinations = { <name> = <mkCombination result>; };
@@ -42,11 +41,7 @@ let
   # Auto-discover sibling per-combination `.nix` files (single-level readDir).
   entries = builtins.readDir ./.;
   itemFiles = lib.filter (
-    name:
-    entries.${name} == "regular"
-    && lib.hasSuffix ".nix" name
-    && name != "default.nix"
-    && name != "flake.nix"
+    name: entries.${name} == "regular" && lib.hasSuffix ".nix" name && name != "default.nix"
   ) (builtins.attrNames entries);
 
   items = map (name: import (./. + "/${name}") itemArgs) itemFiles;
