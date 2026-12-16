@@ -33,7 +33,7 @@ let
       };
       modules = [
         homeStub
-        ../lib/home-manager-module.nix
+        ../../modules/home-manager
         { home.homeDirectory = "/home/tester"; }
         config
       ];

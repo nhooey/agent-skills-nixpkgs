@@ -15,7 +15,7 @@ needs:
 
 Shared skill subsets (`inputBumping`, `shippedDefaults`, `changelogs`, and others) are internal `let` bindings in `sources/combinations/families.nix`, while `skill-collections` bundles Python and superpowers skills that only some collections use.
 Downstream repositories duplicate flake inputs for shared skills or maintain hand-written dev shells.
-Based on the [survey of the skills dev shells' combinations](../../reports/2026-11-20-skills-devshell-survey.md).
+Based on the [survey of the skills dev shells' combinations](../../docs/notes/2026-11-20-skills-devshell-survey.md).
 
 ## Desired state
 

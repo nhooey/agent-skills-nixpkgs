@@ -7,7 +7,7 @@
 }:
 let
   inherit (pkgs) lib;
-  inherit (import ../lib/unique-skill-repos.nix { inherit lib; }) findDuplicateSkillRepos;
+  inherit (import ../../lib/unique-skill-repos.nix { inherit lib; }) findDuplicateSkillRepos;
 
   rootLock = lib.importJSON rootLockPath;
   rootProblems = map (p: "flake.lock: ${p}") (findDuplicateSkillRepos {

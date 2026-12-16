@@ -4,9 +4,10 @@
   # =====================================================================
   # Three categories of skill packages
   # =====================================================================
-  # `pkgs/` holds the things we build (category 1); `sources/` holds how we
-  # aggregate and combine (categories 2 and 3). The root `import`s each category's
-  # `default.nix` as plain Nix so every skill input is pinned once in the root
+  # `pkgs/` holds all three categories: vendored third-party wrappers
+  # (`pkgs/<name>/`), first-party aggregation (`pkgs/aggregated.nix`), and
+  # cross-cutting combinations (`pkgs/combinations/`). The root `import`s each
+  # category as plain Nix so every skill input is pinned once in the root
   # `flake.lock`. The vendored/combinations folds auto-discover their members, so
   # adding a skill is mostly a matter of dropping in a new file or directory.
   # 1. VENDORED third-party skills — upstream ships no Nix flake, so we package
@@ -17,7 +18,7 @@
   #    map below. Per-skill packages land in `packages.<sys>` under
   #    `agent-skill-<name>`.
   # 2. AGGREGATED first-party repos — they ship their own flake; we merge
-  #    their `packages` / `legacyPackages` in (sources/aggregated/). To add
+  #    their `packages` / `legacyPackages` in (`pkgs/aggregated.nix`). To add
   #    one, drop in a single input block: every input not listed in
   #    `infrastructureInputs` is treated as an aggregated downstream repo, so
   #
@@ -26,7 +27,7 @@
   #    works for any package any of your repos exposes. Last-write-wins on
   #    name collisions; rename in the source repo to disambiguate.
   # 3. COMBINATIONS — curated unions of skills already provided by (1)/(2),
-  #    built via `mkCombination` (sources/combinations/<name>.nix) and exposed
+  #    built via `mkCombination` (pkgs/combinations/<name>.nix) and exposed
   #    under their own `combinations.<name>` output, deliberately kept OUT of
   #    `packages.<sys>`.
   #
@@ -409,10 +410,10 @@
         # subpath (e.g. skill-creator reads `skills/skill-creator`).
         srcs = import ./pkgs/srcs.nix inputs;
       };
-      aggregated = import ./sources/aggregated {
+      aggregated = import ./pkgs/aggregated.nix {
         inherit nixpkgs inputs infrastructureInputs;
       };
-      combos = import ./sources/combinations {
+      combos = import ./pkgs/combinations {
         inherit
           nixpkgs
           agent-skills-nix
@@ -473,7 +474,7 @@
           mkSkillsCatalog = import ./lib/mk-skills-catalog.nix;
         };
 
-        homeManagerModules.default = import ./lib/home-manager-module.nix;
+        homeManagerModules.default = import ./modules/home-manager;
 
         templates.default = {
           path = ./templates/skills-repo;
