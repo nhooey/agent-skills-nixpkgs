@@ -32,9 +32,9 @@
   #    `packages.<sys>`.
   #
   # Why the root imports each category's `default.nix` as plain Nix (not `path:` /
-  # `?dir=` sub-flake inputs): Garnix's evaluator rejects `path:` flake inputs when
-  # this flake is consumed transitively (e.g. from nur-packages), and keeping a
-  # single root `flake.lock` avoids maintaining duplicate category locks.
+  # `?dir=` sub-flake inputs): relative `path:` inputs fail when this flake is
+  # consumed transitively (e.g. from nur-packages), and keeping a single root
+  # `flake.lock` avoids maintaining duplicate category locks.
   inputs = {
     # ---- infrastructure ----
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
