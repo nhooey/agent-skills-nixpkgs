@@ -70,14 +70,12 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        devshell.follows = "devshell";
         agent-skills-nix.follows = "agent-skills-nix";
         agent-plugins-nix.inputs = {
           nixpkgs.follows = "nixpkgs";
           systems.follows = "systems";
           flake-parts.follows = "flake-parts";
         };
-        document-skills.follows = "document-skills";
       };
     };
     data-skills = {
@@ -96,7 +94,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        devshell.follows = "devshell";
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
@@ -106,10 +103,8 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        devshell.follows = "devshell";
         agent-skills-nix.follows = "agent-skills-nix";
         agent-plugins-nix.follows = "coding-agent-skills/agent-plugins-nix";
-        document-skills.follows = "document-skills";
         # Keep `nixpkgs` un-overridden on Crane/Rust flakes (`git-marshal`,
         # `git-worktree-manager`) so `craneLib.buildDepsOnly` stays cache-aligned.
         git-marshal.inputs = {
