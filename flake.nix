@@ -126,6 +126,15 @@
         };
       };
     };
+    gstack-nix = {
+      url = "github:nhooey/gstack-nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        agent-skills-nix.follows = "agent-skills-nix";
+      };
+    };
     macos-skills = {
       url = "github:nhooey/macos-skills";
       inputs = {
@@ -137,26 +146,13 @@
         document-skills.follows = "document-skills";
       };
     };
-    nix-gstack = {
-      url = "github:nhooey/nix-gstack";
+    microsoft-skills-nix = {
+      url = "github:nhooey/microsoft-skills-nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        devshell.follows = "devshell";
         agent-skills-nix.follows = "agent-skills-nix";
-        document-skills.follows = "document-skills";
-      };
-    };
-    nix-microsoft-skills = {
-      url = "github:nhooey/nix-microsoft-skills";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        systems.follows = "systems";
-        flake-parts.follows = "flake-parts";
-        devshell.follows = "devshell";
-        agent-skills-nix.follows = "agent-skills-nix";
-        document-skills.follows = "document-skills";
       };
     };
     nix-skills = {

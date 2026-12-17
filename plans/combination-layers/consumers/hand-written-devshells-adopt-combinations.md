@@ -8,7 +8,7 @@ needs: [export-building-block-combinations]
 ## Observed state
 
 Four active repositories predate the family combinations and maintain hand-written skill dev shells: `chrome-extension-declarative-tab-groups`, `nix-devshell-cached-exports`, `git-worktree-manager`, and one private application repository.
-`git-worktree-manager` still points at the old `skills-git` and `skills-nix` repositories, and the private application repository uses `sources/aggregated` with 11 superpowers skills.
+`git-worktree-manager` still points directly at `git-skills` and `nix-skills`, and the private application repository uses `sources/aggregated` with 11 superpowers skills.
 
 ## Desired state
 

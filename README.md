@@ -79,7 +79,7 @@ To add one, declare a single input block in [`flake.nix`](./flake.nix):
 };
 ```
 
-`nix-gstack` is an example of an aggregated input that does **not** follow `agent-skills-nix` (it doesn't depend on it); `coding-agent-skills`, `git-skills`, and `nix-skills` do.
+Every current aggregated input — including `gstack-nix`, `coding-agent-skills`, `git-skills`, and `nix-skills` — follows `agent-skills-nix`; omit `inputs.agent-skills-nix.follows` only for a repo that does not depend on it.
 
 After editing, run `nix flake lock` at the repo root so `flake.lock` pins the new input.
 `nix flake check` evaluates the aggregated repos as a dev-shell skills source (`checks.<system>.aggregated-as-skills-source`).
