@@ -248,12 +248,7 @@
       url = "github:nhooey/writing-skills";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        systems.follows = "systems";
-        flake-parts.follows = "flake-parts";
-        devshell.follows = "devshell";
-        treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
-        document-skills.follows = "document-skills";
       };
     };
     xtdb-skills = {
