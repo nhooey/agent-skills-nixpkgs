@@ -71,7 +71,6 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         devshell.follows = "devshell";
-        treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         agent-plugins-nix.inputs = {
           nixpkgs.follows = "nixpkgs";
@@ -88,7 +87,6 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         devshell.follows = "devshell";
-        treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
@@ -109,7 +107,6 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         devshell.follows = "devshell";
-        treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         agent-plugins-nix.follows = "coding-agent-skills/agent-plugins-nix";
         document-skills.follows = "document-skills";
@@ -124,7 +121,6 @@
           systems.follows = "systems";
           flake-parts.follows = "flake-parts";
           devshell.follows = "devshell";
-          treefmt-nix.follows = "document-skills/treefmt-nix";
           crane.follows = "coding-agent-skills/crane";
           cli-plugins.follows = "git-skills/git-marshal/cli-plugins";
         };
@@ -137,7 +133,6 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         devshell.follows = "devshell";
-        treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
       };
@@ -149,7 +144,6 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         devshell.follows = "devshell";
-        treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
       };
@@ -161,7 +155,6 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         devshell.follows = "devshell";
-        treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
       };
@@ -182,7 +175,6 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         devshell.follows = "devshell";
-        treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
       };
@@ -194,7 +186,6 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         devshell.follows = "devshell";
-        treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
@@ -205,7 +196,6 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         devshell.follows = "devshell";
-        treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
         skill-authoring-skills.follows = "skill-authoring-skills";
@@ -227,7 +217,6 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         devshell.follows = "devshell";
-        treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
       };
@@ -239,7 +228,6 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         devshell.follows = "devshell";
-        treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
       };
@@ -258,7 +246,6 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         devshell.follows = "devshell";
-        treefmt-nix.follows = "document-skills/treefmt-nix";
         agent-skills-nix.follows = "agent-skills-nix";
         document-skills.follows = "document-skills";
         skill-authoring-skills.follows = "skill-authoring-skills";
