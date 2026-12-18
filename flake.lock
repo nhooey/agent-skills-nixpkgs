@@ -668,6 +668,32 @@
         "type": "github"
       }
     },
+    "nix-dev-modules": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797626429,
+        "narHash": "sha256-QH4IDBTaidkiSM4wFtDFFE2QxARFk3oSX6fxv23Kvd8=",
+        "owner": "nhooey",
+        "repo": "nix-dev-modules",
+        "rev": "6146da0da3604fa8c4ca41f8f0006f5fe1335abb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nhooey",
+        "repo": "nix-dev-modules",
+        "type": "github"
+      }
+    },
     "nix-skills": {
       "inputs": {
         "agent-skills-nix": [
@@ -829,6 +855,7 @@
         "macos-skills": "macos-skills",
         "mattpocock-skills-src": "mattpocock-skills-src",
         "microsoft-skills-nix": "microsoft-skills-nix",
+        "nix-dev-modules": "nix-dev-modules",
         "nix-skills": "nix-skills",
         "nixpkgs": "nixpkgs_3",
         "opinionated-claude-skills-src": "opinionated-claude-skills-src",

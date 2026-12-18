@@ -28,15 +28,6 @@
         flake-parts.follows = "dev-flake-parts";
       };
     };
-
-    nix-dev-modules = {
-      url = "github:nhooey/nix-dev-modules";
-      inputs = {
-        nixpkgs.follows = "dev-nixpkgs";
-        flake-parts.follows = "dev-flake-parts";
-        systems.follows = "dev-systems";
-      };
-    };
   };
 
   outputs = _: { };
