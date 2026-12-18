@@ -37,8 +37,6 @@ itemArgs@{
   ...
 }:
 let
-  inherit (nixpkgs) lib;
-
   mk =
     name: sources:
     agent-skills-nix.lib.mkCombination {

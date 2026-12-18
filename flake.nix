@@ -334,10 +334,6 @@
       nixpkgs,
       flake-parts,
       agent-skills-nix,
-      anthropics-skills-src,
-      humanizer-src,
-      superpowers-src,
-      nix-skills,
       ...
     }@inputs:
     let

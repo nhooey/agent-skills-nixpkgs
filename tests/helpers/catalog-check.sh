@@ -1,5 +1,7 @@
+# shellcheck shell=bash
 set -euo pipefail
 
+: "${catalog:?}" "${storeDir:?}" "${checkJq:?}" "${out:?}"
 catalog_json="$catalog/catalog.json"
 if [ ! -f "$catalog_json" ]; then
   echo "catalog check: missing $catalog_json" >&2

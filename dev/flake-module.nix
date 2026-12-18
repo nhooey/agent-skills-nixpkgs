@@ -12,6 +12,8 @@
 {
   imports = [
     inputs.treefmt-nix.flakeModule
+    inputs.nix-dev-modules.flakeModules.treefmt-presets
+    inputs.nix-dev-modules.flakeModules.plans-check
   ];
 
   perSystem =
@@ -22,6 +24,20 @@
       plansPkg = inputs.declarative-plans.packages.${system}.plans;
     in
     {
+      nixDevModules = {
+        treefmtPresets = {
+          enable = true;
+          markdown = false;
+          inherit markdownSentencePerLinePkg;
+        };
+        plansCheck = {
+          enable = true;
+          root = ../.;
+          preferencesFile = ".agents/skills/software-design-declarative-plan-graph.preferences.md";
+          plansPackage = plansPkg;
+        };
+      };
+
       devshells.default = {
         name = "agent-skills-nixpkgs";
         motd = "\n{202}agent-skills-nixpkgs{reset} — run {bold}menu{reset} to list commands.\n";
@@ -116,45 +132,8 @@
             installed = combos.combinations.base.env.${system};
             expected = ../tests/fixtures/combination-base-skills.txt;
           } (builtins.readFile ../tests/integration/combination-base-skills.sh);
-
-          plans =
-            pkgs.runCommand "plans-check"
-              {
-                src = pkgs.lib.fileset.toSource {
-                  root = ../.;
-                  fileset = pkgs.lib.fileset.unions [
-                    ../plans
-                    ../.agents/skills/software-design-declarative-plan-graph.preferences.md
-                  ];
-                };
-                nativeBuildInputs = [
-                  plansPkg
-                  pkgs.jq
-                ];
-              }
-              ''
-                set -euo pipefail
-                out_json=$(plans -C "$src" check --json)
-                echo "$out_json"
-                jq -e '.ok == true and (.errors | length == 0) and (.warnings | length == 0)' <<<"$out_json" >/dev/null
-                touch "$out"
-              '';
         };
 
-      treefmt = {
-        projectRootFile = "flake.nix";
-        programs = {
-          nixfmt.enable = true;
-          shfmt = {
-            enable = true;
-            indent_size = 2;
-          };
-          yamlfmt.enable = true;
-        };
-        settings.formatter.markdown-sentence-per-line = {
-          command = pkgs.lib.getExe markdownSentencePerLinePkg;
-          includes = [ "*.md" ];
-        };
-      };
+      treefmt.programs.yamlfmt.enable = true;
     };
 }
