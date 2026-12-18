@@ -39,7 +39,6 @@ let
     genAttrs
     hasPrefix
     mapAttrs
-    removeAttrs
     toLower
     ;
 
@@ -82,7 +81,7 @@ let
   # ./packs.nix below.
   dropAggregates =
     pkgs:
-    removeAttrs pkgs [
+    builtins.removeAttrs pkgs [
       "default"
       "agent-skills-daymade-all"
     ];
