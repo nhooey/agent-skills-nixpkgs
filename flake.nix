@@ -51,6 +51,14 @@
     flake-parts.follows = "agent-skills-nix/flake-parts";
     systems.follows = "agent-skills-nix/systems";
     devshell.follows = "agent-skills-nix/devshell";
+    nix-dev-modules = {
+      url = "github:nhooey/nix-dev-modules";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        systems.follows = "systems";
+      };
+    };
 
     # ---- CATEGORY 2: first-party repos that ship their own flake (aggregated) ----
     # `agent-skills-nix.follows` keeps these on the same agent-skills-nix rev as
@@ -348,6 +356,7 @@
         "flake-parts"
         "systems"
         "devshell"
+        "nix-dev-modules"
         "agent-skills-nix"
         "agent-stuff-src"
         "anthropics-skills-src"
@@ -380,7 +389,7 @@
         srcs = import ./pkgs/srcs.nix inputs;
       };
       aggregated = import ./pkgs/aggregated.nix {
-        inherit nixpkgs inputs infrastructureInputs;
+        inherit inputs infrastructureInputs;
       };
       combos = import ./pkgs/combinations {
         inherit
