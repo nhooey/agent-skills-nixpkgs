@@ -974,12 +974,6 @@
         "agent-skills-nix": [
           "agent-skills-nix"
         ],
-        "devshell": [
-          "devshell"
-        ],
-        "document-skills": [
-          "document-skills"
-        ],
         "flake-parts": [
           "flake-parts"
         ],
@@ -988,15 +982,14 @@
         ],
         "systems": [
           "systems"
-        ],
-        "treefmt-nix": "treefmt-nix_7"
+        ]
       },
       "locked": {
-        "lastModified": 1797277821,
-        "narHash": "sha256-9I4VGl5Nlv+LF6S7u4rg2V9Df6UWBIwJt10RgCfiwQI=",
+        "lastModified": 1797614830,
+        "narHash": "sha256-AygT1KHlbeUHswThFk2WvkFg6mEr9cC2dthiCxrJ+Kk=",
         "owner": "nhooey",
         "repo": "software-design-skills",
-        "rev": "78d0668a8d8358238986f4b4142ad4ba5c552cc0",
+        "rev": "78b91efdd5193bd2f0f38ee2c94b548226912812",
         "type": "github"
       },
       "original": {
@@ -1182,27 +1175,6 @@
     "treefmt-nix_7": {
       "inputs": {
         "nixpkgs": [
-          "software-design-skills",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796678579,
-        "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
-        "owner": "numtide",
-        "repo": "treefmt-nix",
-        "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "treefmt-nix",
-        "type": "github"
-      }
-    },
-    "treefmt-nix_8": {
-      "inputs": {
-        "nixpkgs": [
           "typescript-skills",
           "nixpkgs"
         ]
@@ -1221,7 +1193,7 @@
         "type": "github"
       }
     },
-    "treefmt-nix_9": {
+    "treefmt-nix_8": {
       "inputs": {
         "nixpkgs": [
           "xtdb-skills",
@@ -1262,7 +1234,7 @@
         "systems": [
           "systems"
         ],
-        "treefmt-nix": "treefmt-nix_8"
+        "treefmt-nix": "treefmt-nix_7"
       },
       "locked": {
         "lastModified": 1797277949,
@@ -1357,7 +1329,7 @@
         "systems": [
           "systems"
         ],
-        "treefmt-nix": "treefmt-nix_9"
+        "treefmt-nix": "treefmt-nix_8"
       },
       "locked": {
         "lastModified": 1797277958,
