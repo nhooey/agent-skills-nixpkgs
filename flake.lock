@@ -985,11 +985,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797614830,
-        "narHash": "sha256-AygT1KHlbeUHswThFk2WvkFg6mEr9cC2dthiCxrJ+Kk=",
+        "lastModified": 1797621817,
+        "narHash": "sha256-cl5+Y+B4zYfjTGQWh0lXaHc82uQzNmn716SyCwa+e+I=",
         "owner": "nhooey",
         "repo": "software-design-skills",
-        "rev": "78b91efdd5193bd2f0f38ee2c94b548226912812",
+        "rev": "8edf2bc990172bb628d8fc797288f7c70a20df50",
         "type": "github"
       },
       "original": {
