@@ -13,11 +13,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797614471,
-        "narHash": "sha256-1aqo6T7qBmFtNv89lTngD0Qil/Yv9VMwdJBuSpGSTZU=",
+        "lastModified": 1797628501,
+        "narHash": "sha256-Dtd6auLJ8aERZgRtyiDBDQL9Sbml3KeBl2HWyr2Y8qg=",
         "owner": "nhooey",
         "repo": "declarative-plans",
-        "rev": "98bc0a50373bf66487f56b23f37422d6fd15e322",
+        "rev": "78f16e9f9e5672139b3bdf523646b02489c607a1",
         "type": "github"
       },
       "original": {
