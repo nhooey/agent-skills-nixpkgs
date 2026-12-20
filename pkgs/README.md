@@ -7,7 +7,8 @@ The root flake folds every wrapper into its package set and catalog through [`de
 
 ## What this collection is for
 
-Upstream skill projects whose authors don't ship a Nix flake themselves and won't accept a Nix-related PR. The wrapper here is the smallest possible flake that pins the upstream through its `flake.lock` and lets `agent-skills-nix` produce the install / uninstall / preview / reap apps.
+Upstream skill projects whose authors don't ship a Nix flake themselves and won't accept a Nix-related PR.
+The wrapper here pins the upstream through `npins/sources.json` and lets `agent-skills-nix` produce the install / uninstall / preview / reap apps.
 
 ## What this collection is **not** for
 
@@ -24,7 +25,7 @@ pkgs/
 ├── README.md               # this file
 ├── default.nix             # folds every pkgs/<name>/default.nix into the root package set
 ├── mk-simple-vendored.nix  # shared builder for single-skill wrappers
-├── srcs.nix                # maps each pkgs/<name> directory to its root *-src input
+├── srcs.nix                # maps each pkgs/<name> directory to its npins *-src entry
 └── <skill-name>/
     └── default.nix         # the wrapper module; pkgs/default.nix requires it
 ```
@@ -48,7 +49,7 @@ import ../mk-simple-vendored.nix {
 }
 ```
 
-Then declare `<skill>-src` in the root `flake.nix` (and add it to `infrastructureInputs`), register it in `pkgs/srcs.nix`, and run `nix flake lock` at the repo root.
+Then pin `<skill>-src` in `npins/sources.json` with `npins add github --branch <branch> --name <skill>-src <owner> <repo>` and register it in `pkgs/srcs.nix`.
 
 `mkSkillFlake` ships only `SKILL.md`, `references/`, and `scripts/` from `src`; everything else (LICENSE, README.md, the upstream's own flake.nix if any) is filtered out. If the upstream skill needs more files than that to function, this lib (and therefore this collection) is not the right tool.
 
@@ -63,18 +64,18 @@ Some upstreams ship many skills in one repo (`daymade`, `superpowers`, `trailofb
 - **Point `mkAllSkillsFlake` at the tree root and let it recurse.** `discoverSkills` descends through grouping directories and treats any directory holding a `SKILL.md` as a leaf, so a single call finds every skill — no per-suite loop. Root it at whichever directory contains the skills: `${src}/skills` for a flat `skills/<skill>/` layout, or `${src}/plugins` for a plugin-marketplace layout like `trailofbits/skills` (`plugins/<plugin>/skills/<skill>/`). When a repo ships several parallel copies of its skills, root at the most complete tree.
 - **Set `source.owner` to the lowercased GitHub username.** It becomes the package-key namespace (`agent-skill-<owner>-<skill>`), so two upstreams' same-named skills don't collide. The namespace validator rejects anything outside `^[a-z0-9][a-z0-9-]*$`, so `JuliusBrussee` is passed as `juliusbrussee`.
 - **Re-add referenced content the whitelist drops.** `mkAllSkillsFlake` ships only `SKILL.md`, `references/`, and `scripts/`. If a skill keeps material elsewhere — e.g. `trailofbits/skills` uses `resources/` and loose companion `.md` files — pass `extraDirs` / `extraFiles` to ship it.
-- **Register the source.** Add its entry to [`srcs.nix`](./srcs.nix), and declare the `*-src` input in the root [`flake.nix`](../flake.nix) — adding it to that file's `infrastructureInputs` list too, so it isn't mistaken for an aggregated category-2 repo. `pkgs/default.nix` auto-discovers every `pkgs/<name>/` subdir and forces `srcs.<name>`, so a wrapper missing from `srcs.nix` breaks evaluation with `attribute '<name>' missing`.
+- **Register the source.** Pin `<skill>-src` in [`npins/sources.json`](../npins/sources.json) with `npins add github --branch <branch> --name <skill>-src <owner> <repo>` and add its entry to [`srcs.nix`](./srcs.nix).
+  `pkgs/default.nix` auto-discovers every `pkgs/<name>/` subdir and forces `srcs.<name>`, so a wrapper missing from `srcs.nix` breaks evaluation with `attribute '<name>' missing`.
 
 ## Pinning rules
 
-- The `<skill>-src` url names only `github:<owner>/<repo>`, with no rev. The lockfile pins the commit (`rev` and `narHash`); a rev in the url as well would double-pin and make the lock a no-op.
-- The source is locked in the root `flake.lock`.
-  One PR per wrapper.
+- Each vendored source tracks an upstream GitHub branch via `npins/sources.json` (pinned by `revision` and `hash`).
+- One PR per wrapper.
 
 ## Computing the hash
 
-`nix flake lock` does it for you the first time.
-To bump a vendored input, run `nix flake update <skill>-src` (or `nix-flake-bump-cascade`).
+`npins add github` computes and writes the hash automatically.
+To bump vendored sources, run `update-sources` (`npins update [<skill>-src]`).
 
 ## Review
 

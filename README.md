@@ -12,7 +12,7 @@ The build/install/uninstall/preview/reap logic lives in [`nhooey/agent-skills-ni
 
 Each subdirectory under `pkgs/` is a thin Nix wrapper (`default.nix`) that:
 
-- Consumes a `flake = false` upstream input pinned in the root `flake.lock`.
+- Consumes a third-party GitHub source pinned in `npins/sources.json`.
 - Delegates the skill build to `agent-skills-nix` via `lib.mkSkillFlake` or `lib.mkAllSkillsFlake`.
 - Is folded into the root flake's `packages.<system>` and `packages.<system>.catalog` through [`pkgs/default.nix`](./pkgs/default.nix).
 
@@ -122,11 +122,12 @@ Composable language layers sit beside the family combinations and omit `base` so
 
 `nix develop` enters the dev shell and reconciles the skills `.agents/skills.yaml` declares when `agent-skills-catalog-reconcile` is installed (or prints a sync hint otherwise). It carries these commands; `menu` lists them:
 
-| Command        | What it does                                     |
-|----------------|--------------------------------------------------|
-| `check`        | Run `nix flake check`                            |
-| `fmt`          | Format the tree with treefmt                     |
-| `update-flake` | Update all flake inputs and rewrite `flake.lock` |
+| Command          | What it does                                                |
+| ---------------- | ----------------------------------------------------------- |
+| `check`          | Run `nix flake check`                                       |
+| `fmt`            | Format the tree with treefmt                                |
+| `update-flake`   | Update all flake inputs and rewrite `flake.lock`            |
+| `update-sources` | Update vendored third-party sources in `npins/sources.json` |
 
 ## How it relates to other repos
 

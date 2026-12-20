@@ -14,8 +14,9 @@
 {
   nixpkgs,
   agent-skills-nix,
-  # Locked sources, keyed by pkgs/<name> directory name. The root passes its
-  # `*-src` flake inputs here; each module slices its own subpath if needed.
+  # Locked sources, keyed by pkgs/<name> directory name. The root passes pins
+  # from `npins/sources.json` via `./srcs.nix`; each module slices its own
+  # subpath if needed.
   srcs,
 }:
 let
