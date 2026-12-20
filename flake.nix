@@ -41,7 +41,7 @@
     # `agent-skills-nix` is the builder library (mkSkillFlake / mkAllSkillsFlake /
     # mkAggregateSkillsFlake / mkCombination / mkSkillsEnv) used to build
     # categories 1 and 3. It is also the single source of truth for the shared
-    # builder infra: flake-parts / systems / devshell below alias onto its
+    # builder infra: flake-parts / systems below alias onto its
     # copies rather than pinning their own, so each collapses to one node in
     # the lock instead of being pinned twice.
     agent-skills-nix = {
@@ -50,7 +50,6 @@
     };
     flake-parts.follows = "agent-skills-nix/flake-parts";
     systems.follows = "agent-skills-nix/systems";
-    devshell.follows = "agent-skills-nix/devshell";
     nix-dev-modules = {
       url = "github:nhooey/nix-dev-modules";
       inputs = {
@@ -68,10 +67,10 @@
     # drift on their `passthru` contract — e.g. `flakeSkillName missing` at
     # `darwin-rebuild switch` time.
     # Each source repo below follows the shared infra inputs (systems /
-    # flake-parts / devshell) onto this flake's copies — which in turn follow
+    # flake-parts) onto this flake's copies — which in turn follow
     # agent-skills-nix's — so the lock keeps one node per infra flake instead
     # of one per source. The aggregated graph is otherwise dominated by
-    # duplicate nix-systems / flake-parts / devshell subtrees.
+    # duplicate nix-systems / flake-parts subtrees.
     coding-agent-skills = {
       url = "github:nhooey/coding-agent-skills";
       inputs = {
@@ -92,7 +91,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        devshell.follows = "devshell";
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
@@ -123,7 +121,6 @@
         git-worktree-manager.inputs = {
           systems.follows = "systems";
           flake-parts.follows = "flake-parts";
-          devshell.follows = "devshell";
           crane.follows = "coding-agent-skills/crane";
           cli-plugins.follows = "git-skills/git-marshal/cli-plugins";
         };
@@ -144,9 +141,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        devshell.follows = "devshell";
         agent-skills-nix.follows = "agent-skills-nix";
-        document-skills.follows = "document-skills";
       };
     };
     microsoft-skills-nix = {
@@ -173,9 +168,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        devshell.follows = "devshell";
         agent-skills-nix.follows = "agent-skills-nix";
-        document-skills.follows = "document-skills";
       };
     };
     rust-skills = {
@@ -184,7 +177,6 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        devshell.follows = "devshell";
         agent-skills-nix.follows = "agent-skills-nix";
       };
     };
@@ -194,10 +186,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        devshell.follows = "devshell";
         agent-skills-nix.follows = "agent-skills-nix";
-        document-skills.follows = "document-skills";
-        skill-authoring-skills.follows = "skill-authoring-skills";
       };
     };
     skill-authoring-skills = {
@@ -215,9 +204,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        devshell.follows = "devshell";
         agent-skills-nix.follows = "agent-skills-nix";
-        document-skills.follows = "document-skills";
       };
     };
     typescript-skills = {
@@ -226,9 +213,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        devshell.follows = "devshell";
         agent-skills-nix.follows = "agent-skills-nix";
-        document-skills.follows = "document-skills";
       };
     };
     writing-skills = {
@@ -244,9 +229,7 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
-        devshell.follows = "devshell";
         agent-skills-nix.follows = "agent-skills-nix";
-        document-skills.follows = "document-skills";
         skill-authoring-skills.follows = "skill-authoring-skills";
       };
     };
@@ -355,7 +338,6 @@
         "nixpkgs"
         "flake-parts"
         "systems"
-        "devshell"
         "nix-dev-modules"
         "agent-skills-nix"
         "agent-stuff-src"
@@ -433,7 +415,6 @@
         extraInputsFlake = ./dev;
         module = {
           imports = [
-            inputs.devshell.flakeModule
             (import ./dev/flake-module.nix {
               inherit
                 aggregated
