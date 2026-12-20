@@ -127,6 +127,11 @@
             inherit (self.packages.${system}) catalog;
           };
 
+          clj-skill = pkgs.runCommand "clj-skill-smoke" { } ''
+            ${self.packages.${system}.clj-skill}/bin/clj-skill --help > "$out"
+            test -s "$out"
+          '';
+
           # The skill folders the base combination installs, which every family
           # includes, against the list in `tests/fixtures/combination-base-skills.txt`.
           combination-base-skills = pkgs.runCommand "combination-base-skills" {
