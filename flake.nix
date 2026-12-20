@@ -472,13 +472,19 @@
               allSkillPackages.agent-skill-nhooey-writing-hygiene
             ];
           };
+          cljSkill = import ./pkgs/clojure-skills/clj-skill.nix {
+            inherit pkgs;
+            src = inputs.clojure-skills-src;
+          };
         in
         {
           # Categories 2 (aggregated) + 1 (vendored), per-skill packages plus
-          # the pre-built skill catalog and curated Claude.ai upload ZIP bundle.
+          # the pre-built skill catalog, curated Claude.ai upload ZIP bundle,
+          # and companion CLIs.
           packages = allSkillPackages // {
             inherit catalog;
             claude-ai-skill-zips = claudeAiSkillZips;
+            clj-skill = cljSkill;
           };
 
           legacyPackages = aggregated.aggregatedFor "legacyPackages" system;
