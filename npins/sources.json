@@ -1,0 +1,265 @@
+{
+  "pins": {
+    "agent-stuff-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "mitsuhiko",
+        "repo": "agent-stuff"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "0865c849befd2021490679f96a8dee58c84ac857",
+      "url": "https://github.com/mitsuhiko/agent-stuff/archive/0865c849befd2021490679f96a8dee58c84ac857.tar.gz",
+      "hash": "sha256-tIKtwPCXCYhYza7BgRQiRK+Lv9YrI+xpDtfSPrzR3w4="
+    },
+    "anthropics-skills-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "anthropics",
+        "repo": "skills"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
+      "url": "https://github.com/anthropics/skills/archive/dbd4588f9e1033efb41dad4bef2f7947c8993d44.tar.gz",
+      "hash": "sha256-+UIqBnzyeIOvJSKYaDaE3GYPEpLw7qQqyUw5S971AfU="
+    },
+    "apollographql-skills-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "apollographql",
+        "repo": "skills"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
+      "url": "https://github.com/apollographql/skills/archive/9dda1397730370aeb8df4ff8f2015c34c86b5003.tar.gz",
+      "hash": "sha256-TSGowC+gRHxPqhSvT1ySu+/yZPp4R2rbYWZ3V4IadcU="
+    },
+    "caveman-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "JuliusBrussee",
+        "repo": "caveman"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "060461c0826452f9fe1805dd4fe3311657d8686b",
+      "url": "https://github.com/JuliusBrussee/caveman/archive/060461c0826452f9fe1805dd4fe3311657d8686b.tar.gz",
+      "hash": "sha256-y1QakQ5ckqPsdN+lYrP9Hi9P1SaNTH6Lg38I+07aeWM="
+    },
+    "citypaul-dotfiles-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "citypaul",
+        "repo": ".dotfiles"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "cd4028d57d6e4e95814f7b8ee55ca13c23a9c2f0",
+      "url": "https://github.com/citypaul/.dotfiles/archive/cd4028d57d6e4e95814f7b8ee55ca13c23a9c2f0.tar.gz",
+      "hash": "sha256-QX4KsgD6ZmB3JSnWrDJFCuVAKVPD/pNMIMTmo8G2zMg="
+    },
+    "clojure-malli-skill-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "stoating",
+        "repo": "clojure-malli-skill"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "4724d10a1c6fa97854932e5496c46e257223e84e",
+      "url": "https://github.com/stoating/clojure-malli-skill/archive/4724d10a1c6fa97854932e5496c46e257223e84e.tar.gz",
+      "hash": "sha256-zoyhXayrIfVkLdYCwvN0+ZX0Cfv4zHG7tZfw1e+4RJg="
+    },
+    "clojure-shadow-cljs-skill-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "stoating",
+        "repo": "clojure-shadow-cljs-skill"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "ba817b2759466132215472eb6cb704990369a48a",
+      "url": "https://github.com/stoating/clojure-shadow-cljs-skill/archive/ba817b2759466132215472eb6cb704990369a48a.tar.gz",
+      "hash": "sha256-I+uWr3GVbE01wlVzfy6t6HEUNnGoCQ86pY/5OgY9x6Q="
+    },
+    "clojure-skills-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "chaploud",
+        "repo": "clojure-skills"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "75e51ea7fcfceff83a01824eb704bcf87a953582",
+      "url": "https://github.com/chaploud/clojure-skills/archive/75e51ea7fcfceff83a01824eb704bcf87a953582.tar.gz",
+      "hash": "sha256-NQIlMJaFkPqLmmrrzHvURd0YaixcH/a6T76ZQSTF/LU="
+    },
+    "cursor-plugins-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "cursor",
+        "repo": "plugins"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
+      "url": "https://github.com/cursor/plugins/archive/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7.tar.gz",
+      "hash": "sha256-fXXJRZnQZlTfOemfJgC0zSMxsfcvxRhGo21T09/6xic="
+    },
+    "daymade-skills-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "daymade",
+        "repo": "claude-code-skills"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "b05fda19c1d09836571e027b44f12dc5d6cf3a8a",
+      "url": "https://github.com/daymade/claude-code-skills/archive/b05fda19c1d09836571e027b44f12dc5d6cf3a8a.tar.gz",
+      "hash": "sha256-wF7lZHBemSXtGDDyfopYOShbmaVYUhtPqF6pfVDrAa0="
+    },
+    "humanizer-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "blader",
+        "repo": "humanizer"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "225a6f39ac85f76ee48dbad772ea4abe4ed6c9d8",
+      "url": "https://github.com/blader/humanizer/archive/225a6f39ac85f76ee48dbad772ea4abe4ed6c9d8.tar.gz",
+      "hash": "sha256-n8cbTzhlGf8VnWpPukq7XD2mucIrqyE1XMpAAc5oA8A="
+    },
+    "leonardomso-rust-skills-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "leonardomso",
+        "repo": "rust-skills"
+      },
+      "branch": "master",
+      "submodules": false,
+      "revision": "0e94a9e517cb2539bfd30694f5d785f610c27374",
+      "url": "https://github.com/leonardomso/rust-skills/archive/0e94a9e517cb2539bfd30694f5d785f610c27374.tar.gz",
+      "hash": "sha256-9AFwv5+UG3fAd/ER846XdBJG1e2/LhPQXQLotlyEmok="
+    },
+    "low-level-dev-skills-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "mohitmishra786",
+        "repo": "low-level-dev-skills"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
+      "url": "https://github.com/mohitmishra786/low-level-dev-skills/archive/92ded2dd7e5bd291ad798571dfca5b226b229a2c.tar.gz",
+      "hash": "sha256-4C7jpJEg3VLfkSLVjq0YXE37aZLqWxrrJw/myubSZCI="
+    },
+    "mattpocock-skills-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "mattpocock",
+        "repo": "skills"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "url": "https://github.com/mattpocock/skills/archive/26fa27ad68141638ee4bc87a99b37dbca79a13da.tar.gz",
+      "hash": "sha256-RPcdUwGU7SzAYaHYAIeFCTlageKF7TOx17rVgL659bE="
+    },
+    "opinionated-claude-skills-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "Pyroxin",
+        "repo": "opinionated-claude-skills"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "271bbad0fb69b592894132e7f36b37048d5f6c83",
+      "url": "https://github.com/Pyroxin/opinionated-claude-skills/archive/271bbad0fb69b592894132e7f36b37048d5f6c83.tar.gz",
+      "hash": "sha256-BvcB6z7bQEfwfmdNw08b7g3y9VEUnvahi8K4blfpKyc="
+    },
+    "rust-dev-skills-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "saizul",
+        "repo": "rust-dev-skills"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "ac3711081f2e4bc874b4f7a047d4a9cc80e0648a",
+      "url": "https://github.com/saizul/rust-dev-skills/archive/ac3711081f2e4bc874b4f7a047d4a9cc80e0648a.tar.gz",
+      "hash": "sha256-2w2FGgFUGTAV5QTBY5szSVyVeQ4zgHH9eeY4OY4sQyg="
+    },
+    "superpowers-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "obra",
+        "repo": "superpowers"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
+      "url": "https://github.com/obra/superpowers/archive/bb92a77741419a4ab5f06e711a283343f1ada0c3.tar.gz",
+      "hash": "sha256-UCVI+T7j1Xh1LDkrvnJduis7eHFqrizCyGTWAGW5d6U="
+    },
+    "trailofbits-skills-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "trailofbits",
+        "repo": "skills"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "8e54050ae63c2f62224c35b1616efe71865b4777",
+      "url": "https://github.com/trailofbits/skills/archive/8e54050ae63c2f62224c35b1616efe71865b4777.tar.gz",
+      "hash": "sha256-CPwPEFaD2PG+417ct5npp8uTpZmlw1iBmzPkdW+y498="
+    },
+    "vercel-labs-agent-skills-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "vercel-labs",
+        "repo": "agent-skills"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "url": "https://github.com/vercel-labs/agent-skills/archive/18e8440f8e9eebe072fe1617bf19af957e942a97.tar.gz",
+      "hash": "sha256-Rb5i3wzD1HGmRdugEaF2CumdKrvGhL836EwHmWmFawQ="
+    },
+    "younes-io-agent-skills-src": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "younes-io",
+        "repo": "agent-skills"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "928ac54d1dc16b3f55965fae640905f7f06a93a8",
+      "url": "https://github.com/younes-io/agent-skills/archive/928ac54d1dc16b3f55965fae640905f7f06a93a8.tar.gz",
+      "hash": "sha256-chCu/JmgzW5Y6UBfAPy8zolL9Rp3zATLEZ3lZ/zPP0U="
+    }
+  },
+  "version": 8
+}

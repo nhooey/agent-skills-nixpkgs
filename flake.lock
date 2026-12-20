@@ -48,86 +48,6 @@
         "type": "github"
       }
     },
-    "agent-stuff-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1790543438,
-        "narHash": "sha256-tIKtwPCXCYhYza7BgRQiRK+Lv9YrI+xpDtfSPrzR3w4=",
-        "owner": "mitsuhiko",
-        "repo": "agent-stuff",
-        "rev": "0865c849befd2021490679f96a8dee58c84ac857",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mitsuhiko",
-        "repo": "agent-stuff",
-        "type": "github"
-      }
-    },
-    "anthropics-skills-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791571549,
-        "narHash": "sha256-+UIqBnzyeIOvJSKYaDaE3GYPEpLw7qQqyUw5S971AfU=",
-        "owner": "anthropics",
-        "repo": "skills",
-        "rev": "dbd4588f9e1033efb41dad4bef2f7947c8993d44",
-        "type": "github"
-      },
-      "original": {
-        "owner": "anthropics",
-        "repo": "skills",
-        "type": "github"
-      }
-    },
-    "apollographql-skills-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1793390587,
-        "narHash": "sha256-TSGowC+gRHxPqhSvT1ySu+/yZPp4R2rbYWZ3V4IadcU=",
-        "owner": "apollographql",
-        "repo": "skills",
-        "rev": "9dda1397730370aeb8df4ff8f2015c34c86b5003",
-        "type": "github"
-      },
-      "original": {
-        "owner": "apollographql",
-        "repo": "skills",
-        "type": "github"
-      }
-    },
-    "caveman-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791909101,
-        "narHash": "sha256-y1QakQ5ckqPsdN+lYrP9Hi9P1SaNTH6Lg38I+07aeWM=",
-        "owner": "JuliusBrussee",
-        "repo": "caveman",
-        "rev": "060461c0826452f9fe1805dd4fe3311657d8686b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "JuliusBrussee",
-        "repo": "caveman",
-        "type": "github"
-      }
-    },
-    "citypaul-dotfiles-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1790978103,
-        "narHash": "sha256-QX4KsgD6ZmB3JSnWrDJFCuVAKVPD/pNMIMTmo8G2zMg=",
-        "owner": "citypaul",
-        "repo": ".dotfiles",
-        "rev": "cd4028d57d6e4e95814f7b8ee55ca13c23a9c2f0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "citypaul",
-        "repo": ".dotfiles",
-        "type": "github"
-      }
-    },
     "cli-plugins": {
       "inputs": {
         "flake-parts": [
@@ -160,27 +80,9 @@
         "type": "github"
       }
     },
-    "clojure-malli-skill-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1777410631,
-        "narHash": "sha256-zoyhXayrIfVkLdYCwvN0+ZX0Cfv4zHG7tZfw1e+4RJg=",
-        "owner": "stoating",
-        "repo": "clojure-malli-skill",
-        "rev": "4724d10a1c6fa97854932e5496c46e257223e84e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "stoating",
-        "repo": "clojure-malli-skill",
-        "type": "github"
-      }
-    },
     "clojure-repl-nix": {
       "inputs": {
-        "clojure-skills-src": [
-          "clojure-skills-src"
-        ],
+        "clojure-skills-src": "clojure-skills-src",
         "flake-parts": [
           "flake-parts"
         ],
@@ -202,22 +104,6 @@
       "original": {
         "owner": "nhooey",
         "repo": "clojure-repl-nix",
-        "type": "github"
-      }
-    },
-    "clojure-shadow-cljs-skill-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1777410680,
-        "narHash": "sha256-I+uWr3GVbE01wlVzfy6t6HEUNnGoCQ86pY/5OgY9x6Q=",
-        "owner": "stoating",
-        "repo": "clojure-shadow-cljs-skill",
-        "rev": "ba817b2759466132215472eb6cb704990369a48a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "stoating",
-        "repo": "clojure-shadow-cljs-skill",
         "type": "github"
       }
     },
@@ -283,22 +169,6 @@
         "type": "github"
       }
     },
-    "cursor-plugins-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794713777,
-        "narHash": "sha256-fXXJRZnQZlTfOemfJgC0zSMxsfcvxRhGo21T09/6xic=",
-        "owner": "cursor",
-        "repo": "plugins",
-        "rev": "bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
-        "type": "github"
-      },
-      "original": {
-        "owner": "cursor",
-        "repo": "plugins",
-        "type": "github"
-      }
-    },
     "data-skills": {
       "inputs": {
         "agent-skills-nix": [
@@ -325,22 +195,6 @@
       "original": {
         "owner": "nhooey",
         "repo": "data-skills",
-        "type": "github"
-      }
-    },
-    "daymade-skills-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791859419,
-        "narHash": "sha256-wF7lZHBemSXtGDDyfopYOShbmaVYUhtPqF6pfVDrAa0=",
-        "owner": "daymade",
-        "repo": "claude-code-skills",
-        "rev": "b05fda19c1d09836571e027b44f12dc5d6cf3a8a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "daymade",
-        "repo": "claude-code-skills",
         "type": "github"
       }
     },
@@ -545,54 +399,6 @@
         "type": "github"
       }
     },
-    "humanizer-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1790574878,
-        "narHash": "sha256-n8cbTzhlGf8VnWpPukq7XD2mucIrqyE1XMpAAc5oA8A=",
-        "owner": "blader",
-        "repo": "humanizer",
-        "rev": "225a6f39ac85f76ee48dbad772ea4abe4ed6c9d8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "blader",
-        "repo": "humanizer",
-        "type": "github"
-      }
-    },
-    "leonardomso-rust-skills-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795704958,
-        "narHash": "sha256-9AFwv5+UG3fAd/ER846XdBJG1e2/LhPQXQLotlyEmok=",
-        "owner": "leonardomso",
-        "repo": "rust-skills",
-        "rev": "0e94a9e517cb2539bfd30694f5d785f610c27374",
-        "type": "github"
-      },
-      "original": {
-        "owner": "leonardomso",
-        "repo": "rust-skills",
-        "type": "github"
-      }
-    },
-    "low-level-dev-skills-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796483264,
-        "narHash": "sha256-4C7jpJEg3VLfkSLVjq0YXE37aZLqWxrrJw/myubSZCI=",
-        "owner": "mohitmishra786",
-        "repo": "low-level-dev-skills",
-        "rev": "92ded2dd7e5bd291ad798571dfca5b226b229a2c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mohitmishra786",
-        "repo": "low-level-dev-skills",
-        "type": "github"
-      }
-    },
     "macos-skills": {
       "inputs": {
         "agent-skills-nix": [
@@ -619,22 +425,6 @@
       "original": {
         "owner": "nhooey",
         "repo": "macos-skills",
-        "type": "github"
-      }
-    },
-    "mattpocock-skills-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796996986,
-        "narHash": "sha256-RPcdUwGU7SzAYaHYAIeFCTlageKF7TOx17rVgL659bE=",
-        "owner": "mattpocock",
-        "repo": "skills",
-        "rev": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mattpocock",
-        "repo": "skills",
         "type": "github"
       }
     },
@@ -770,22 +560,6 @@
         "type": "github"
       }
     },
-    "opinionated-claude-skills-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791864724,
-        "narHash": "sha256-BvcB6z7bQEfwfmdNw08b7g3y9VEUnvahi8K4blfpKyc=",
-        "owner": "Pyroxin",
-        "repo": "opinionated-claude-skills",
-        "rev": "271bbad0fb69b592894132e7f36b37048d5f6c83",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Pyroxin",
-        "repo": "opinionated-claude-skills",
-        "type": "github"
-      }
-    },
     "python-skills": {
       "inputs": {
         "agent-skills-nix": [
@@ -818,19 +592,9 @@
     "root": {
       "inputs": {
         "agent-skills-nix": "agent-skills-nix",
-        "agent-stuff-src": "agent-stuff-src",
-        "anthropics-skills-src": "anthropics-skills-src",
-        "apollographql-skills-src": "apollographql-skills-src",
-        "caveman-src": "caveman-src",
-        "citypaul-dotfiles-src": "citypaul-dotfiles-src",
-        "clojure-malli-skill-src": "clojure-malli-skill-src",
         "clojure-repl-nix": "clojure-repl-nix",
-        "clojure-shadow-cljs-skill-src": "clojure-shadow-cljs-skill-src",
-        "clojure-skills-src": "clojure-skills-src",
         "coding-agent-skills": "coding-agent-skills",
-        "cursor-plugins-src": "cursor-plugins-src",
         "data-skills": "data-skills",
-        "daymade-skills-src": "daymade-skills-src",
         "document-skills": "document-skills",
         "flake-parts": [
           "agent-skills-nix",
@@ -838,49 +602,23 @@
         ],
         "git-skills": "git-skills",
         "gstack-nix": "gstack-nix",
-        "humanizer-src": "humanizer-src",
-        "leonardomso-rust-skills-src": "leonardomso-rust-skills-src",
-        "low-level-dev-skills-src": "low-level-dev-skills-src",
         "macos-skills": "macos-skills",
-        "mattpocock-skills-src": "mattpocock-skills-src",
         "microsoft-skills-nix": "microsoft-skills-nix",
         "nix-dev-modules": "nix-dev-modules",
         "nix-skills": "nix-skills",
         "nixpkgs": "nixpkgs_3",
-        "opinionated-claude-skills-src": "opinionated-claude-skills-src",
         "python-skills": "python-skills",
-        "rust-dev-skills-src": "rust-dev-skills-src",
         "rust-skills": "rust-skills",
         "shell-skills": "shell-skills",
         "skill-authoring-skills": "skill-authoring-skills",
         "software-design-skills": "software-design-skills",
-        "superpowers-src": "superpowers-src",
         "systems": [
           "agent-skills-nix",
           "systems"
         ],
-        "trailofbits-skills-src": "trailofbits-skills-src",
         "typescript-skills": "typescript-skills",
-        "vercel-labs-agent-skills-src": "vercel-labs-agent-skills-src",
         "writing-skills": "writing-skills",
-        "xtdb-skills": "xtdb-skills",
-        "younes-io-agent-skills-src": "younes-io-agent-skills-src"
-      }
-    },
-    "rust-dev-skills-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795928190,
-        "narHash": "sha256-2w2FGgFUGTAV5QTBY5szSVyVeQ4zgHH9eeY4OY4sQyg=",
-        "owner": "saizul",
-        "repo": "rust-dev-skills",
-        "rev": "ac3711081f2e4bc874b4f7a047d4a9cc80e0648a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "saizul",
-        "repo": "rust-dev-skills",
-        "type": "github"
+        "xtdb-skills": "xtdb-skills"
       }
     },
     "rust-skills": {
@@ -999,22 +737,6 @@
         "type": "github"
       }
     },
-    "superpowers-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791592084,
-        "narHash": "sha256-UCVI+T7j1Xh1LDkrvnJduis7eHFqrizCyGTWAGW5d6U=",
-        "owner": "obra",
-        "repo": "superpowers",
-        "rev": "bb92a77741419a4ab5f06e711a283343f1ada0c3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "obra",
-        "repo": "superpowers",
-        "type": "github"
-      }
-    },
     "systems": {
       "locked": {
         "lastModified": 1681028828,
@@ -1027,22 +749,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
-        "type": "github"
-      }
-    },
-    "trailofbits-skills-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791905066,
-        "narHash": "sha256-CPwPEFaD2PG+417ct5npp8uTpZmlw1iBmzPkdW+y498=",
-        "owner": "trailofbits",
-        "repo": "skills",
-        "rev": "8e54050ae63c2f62224c35b1616efe71865b4777",
-        "type": "github"
-      },
-      "original": {
-        "owner": "trailofbits",
-        "repo": "skills",
         "type": "github"
       }
     },
@@ -1114,22 +820,6 @@
         "type": "github"
       }
     },
-    "vercel-labs-agent-skills-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796992437,
-        "narHash": "sha256-Rb5i3wzD1HGmRdugEaF2CumdKrvGhL836EwHmWmFawQ=",
-        "owner": "vercel-labs",
-        "repo": "agent-skills",
-        "rev": "18e8440f8e9eebe072fe1617bf19af957e942a97",
-        "type": "github"
-      },
-      "original": {
-        "owner": "vercel-labs",
-        "repo": "agent-skills",
-        "type": "github"
-      }
-    },
     "writing-skills": {
       "inputs": {
         "agent-skills-nix": [
@@ -1182,22 +872,6 @@
       "original": {
         "owner": "nhooey",
         "repo": "xtdb-skills",
-        "type": "github"
-      }
-    },
-    "younes-io-agent-skills-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1783783323,
-        "narHash": "sha256-chCu/JmgzW5Y6UBfAPy8zolL9Rp3zATLEZ3lZ/zPP0U=",
-        "owner": "younes-io",
-        "repo": "agent-skills",
-        "rev": "928ac54d1dc16b3f55965fae640905f7f06a93a8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "younes-io",
-        "repo": "agent-skills",
         "type": "github"
       }
     }

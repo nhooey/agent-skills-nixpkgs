@@ -47,6 +47,7 @@
           plansPkg
           pkgs.babashka
           pkgs.jq
+          pkgs.npins
           pkgs.python3
         ];
         commands = [
@@ -72,6 +73,12 @@
             name = "update-flake";
             help = "Update all flake inputs and rewrite flake.lock";
             command = "nix flake update \"$@\"";
+          }
+          {
+            category = "maintenance";
+            name = "update-sources";
+            help = "Update vendored third-party sources in npins/sources.json";
+            command = "npins update \"$@\"";
           }
         ];
       };
@@ -110,9 +117,7 @@
           unique-skill-repos = import ../tests/unit/unique-skill-repos.nix {
             inherit pkgs;
             rootLockPath = ../flake.lock;
-            rootSkillInputs =
-              builtins.attrNames (builtins.removeAttrs rootInputs infrastructureInputs)
-              ++ builtins.filter (pkgs.lib.hasSuffix "-src") (builtins.attrNames rootInputs);
+            rootSkillInputs = builtins.attrNames (builtins.removeAttrs rootInputs infrastructureInputs);
           };
 
           home-manager-module = import ../tests/unit/home-manager-module.nix { inherit pkgs; };
@@ -140,6 +145,9 @@
           } (builtins.readFile ../tests/integration/combination-base-skills.sh);
         };
 
-      treefmt.programs.yamlfmt.enable = true;
+      treefmt = {
+        programs.yamlfmt.enable = true;
+        settings.global.excludes = [ "npins/*" ];
+      };
     };
 }

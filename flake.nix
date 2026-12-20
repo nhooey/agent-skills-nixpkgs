@@ -7,16 +7,18 @@
   # `pkgs/` holds all three categories: vendored third-party wrappers
   # (`pkgs/<name>/`), first-party aggregation (`pkgs/aggregated.nix`), and
   # cross-cutting combinations (`pkgs/combinations/`). The root `import`s each
-  # category as plain Nix so every skill input is pinned once in the root
-  # `flake.lock`. The vendored/combinations folds auto-discover their members, so
-  # adding a skill is mostly a matter of dropping in a new file or directory.
+  # category as plain Nix so first-party skill flakes are pinned once in the
+  # root `flake.lock` and vendored third-party sources are pinned in
+  # `npins/sources.json`. The vendored/combinations folds auto-discover their
+  # members, so adding a skill is mostly a matter of dropping in a new file or
+  # directory.
   # 1. VENDORED third-party skills — upstream ships no Nix flake, so we package
-  #    them here from `flake = false` `*-src` inputs. Each skill is self-contained
-  #    under pkgs/<name>/: a canonical `default.nix` (build + category contract)
-  #    and (superpowers / daymade) `packs.nix`. pkgs/default.nix auto-discovers
-  #    and folds them; the root passes each skill's locked source via the `srcs`
-  #    map below. Per-skill packages land in `packages.<sys>` under
-  #    `agent-skill-<name>`.
+  #    them here from third-party GitHub sources pinned in `npins/sources.json`.
+  #    Each skill is self-contained under pkgs/<name>/: a canonical `default.nix`
+  #    (build + category contract) and (superpowers / daymade) `packs.nix`.
+  #    pkgs/default.nix auto-discovers and folds them; the root passes each
+  #    skill's locked source via `pkgs/srcs.nix` (backed by `import ./npins`).
+  #    Per-skill packages land in `packages.<sys>` under `agent-skill-<name>`.
   # 2. AGGREGATED first-party repos — they ship their own flake; we merge
   #    their `packages` / `legacyPackages` in (`pkgs/aggregated.nix`). To add
   #    one, drop in a single input block: every input not listed in
@@ -64,7 +66,6 @@
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
-        clojure-skills-src.follows = "clojure-skills-src";
       };
     };
 
@@ -243,89 +244,9 @@
       };
     };
 
-    # ---- CATEGORY 1: vendored third-party sources, no upstream flake (built inline) ----
-    # No rev in the URL — `flake.lock` pins these (run `nix flake update <src>`
-    # to bump). Embedding a rev would double-pin and make the lock a no-op.
-    agent-stuff-src = {
-      url = "github:mitsuhiko/agent-stuff";
-      flake = false;
-    };
-    anthropics-skills-src = {
-      url = "github:anthropics/skills";
-      flake = false;
-    };
-    apollographql-skills-src = {
-      url = "github:apollographql/skills";
-      flake = false;
-    };
-    caveman-src = {
-      url = "github:JuliusBrussee/caveman";
-      flake = false;
-    };
-    citypaul-dotfiles-src = {
-      url = "github:citypaul/.dotfiles";
-      flake = false;
-    };
-    clojure-malli-skill-src = {
-      url = "github:stoating/clojure-malli-skill";
-      flake = false;
-    };
-    clojure-shadow-cljs-skill-src = {
-      url = "github:stoating/clojure-shadow-cljs-skill";
-      flake = false;
-    };
-    clojure-skills-src = {
-      url = "github:chaploud/clojure-skills";
-      flake = false;
-    };
-    cursor-plugins-src = {
-      url = "github:cursor/plugins";
-      flake = false;
-    };
-    daymade-skills-src = {
-      url = "github:daymade/claude-code-skills";
-      flake = false;
-    };
-    humanizer-src = {
-      url = "github:blader/humanizer";
-      flake = false;
-    };
-    leonardomso-rust-skills-src = {
-      url = "github:leonardomso/rust-skills";
-      flake = false;
-    };
-    low-level-dev-skills-src = {
-      url = "github:mohitmishra786/low-level-dev-skills";
-      flake = false;
-    };
-    mattpocock-skills-src = {
-      url = "github:mattpocock/skills";
-      flake = false;
-    };
-    opinionated-claude-skills-src = {
-      url = "github:Pyroxin/opinionated-claude-skills";
-      flake = false;
-    };
-    rust-dev-skills-src = {
-      url = "github:saizul/rust-dev-skills";
-      flake = false;
-    };
-    superpowers-src = {
-      url = "github:obra/superpowers";
-      flake = false;
-    };
-    trailofbits-skills-src = {
-      url = "github:trailofbits/skills";
-      flake = false;
-    };
-    vercel-labs-agent-skills-src = {
-      url = "github:vercel-labs/agent-skills";
-      flake = false;
-    };
-    younes-io-agent-skills-src = {
-      url = "github:younes-io/agent-skills";
-      flake = false;
-    };
+    # ---- CATEGORY 1: vendored third-party sources ----
+    # Pinned in `npins/sources.json` (imported via `./npins` in `outputs`),
+    # keeping third-party non-flake source snapshots out of `flake.lock`.
   };
 
   outputs =
@@ -350,27 +271,9 @@
         "nix-dev-modules"
         "clojure-repl-nix"
         "agent-skills-nix"
-        "agent-stuff-src"
-        "anthropics-skills-src"
-        "apollographql-skills-src"
-        "caveman-src"
-        "citypaul-dotfiles-src"
-        "clojure-malli-skill-src"
-        "clojure-shadow-cljs-skill-src"
-        "clojure-skills-src"
-        "cursor-plugins-src"
-        "daymade-skills-src"
-        "humanizer-src"
-        "leonardomso-rust-skills-src"
-        "low-level-dev-skills-src"
-        "mattpocock-skills-src"
-        "opinionated-claude-skills-src"
-        "rust-dev-skills-src"
-        "superpowers-src"
-        "trailofbits-skills-src"
-        "vercel-labs-agent-skills-src"
-        "younes-io-agent-skills-src"
       ];
+
+      vendoredPins = import ./npins;
 
       # The three source categories: the root imports each subdir's `default.nix`
       # as plain Nix (no `path:` inputs — see the header comment).
@@ -378,7 +281,7 @@
         inherit nixpkgs agent-skills-nix;
         # Locked sources keyed by pkgs/<name> dir; each module slices its own
         # subpath (e.g. skill-creator reads `skills/skill-creator`).
-        srcs = import ./pkgs/srcs.nix inputs;
+        srcs = import ./pkgs/srcs.nix vendoredPins;
       };
       aggregated = import ./pkgs/aggregated.nix {
         inherit inputs infrastructureInputs;
