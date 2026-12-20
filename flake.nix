@@ -58,6 +58,15 @@
         systems.follows = "systems";
       };
     };
+    clojure-repl-nix = {
+      url = "github:nhooey/clojure-repl-nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        systems.follows = "systems";
+        clojure-skills-src.follows = "clojure-skills-src";
+      };
+    };
 
     # ---- CATEGORY 2: first-party repos that ship their own flake (aggregated) ----
     # `agent-skills-nix.follows` keeps these on the same agent-skills-nix rev as
@@ -339,6 +348,7 @@
         "flake-parts"
         "systems"
         "nix-dev-modules"
+        "clojure-repl-nix"
         "agent-skills-nix"
         "agent-stuff-src"
         "anthropics-skills-src"
@@ -472,10 +482,6 @@
               allSkillPackages.agent-skill-nhooey-writing-hygiene
             ];
           };
-          cljSkill = import ./pkgs/clojure-skills/clj-skill.nix {
-            inherit pkgs;
-            src = inputs.clojure-skills-src;
-          };
         in
         {
           # Categories 2 (aggregated) + 1 (vendored), per-skill packages plus
@@ -484,7 +490,7 @@
           packages = allSkillPackages // {
             inherit catalog;
             claude-ai-skill-zips = claudeAiSkillZips;
-            clj-skill = cljSkill;
+            clj-skill = inputs.clojure-repl-nix.packages.${system}.clj-skill;
           };
 
           legacyPackages = aggregated.aggregatedFor "legacyPackages" system;

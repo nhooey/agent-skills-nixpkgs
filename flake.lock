@@ -176,6 +176,35 @@
         "type": "github"
       }
     },
+    "clojure-repl-nix": {
+      "inputs": {
+        "clojure-skills-src": [
+          "clojure-skills-src"
+        ],
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797803456,
+        "narHash": "sha256-rIu9VzCvqsqCmNupvvZGcDnYmdaFt3T7/iHCX9xxxh0=",
+        "owner": "nhooey",
+        "repo": "clojure-repl-nix",
+        "rev": "c7ef95749d8b85eb93f19d3d36c81ba8e7a0c050",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nhooey",
+        "repo": "clojure-repl-nix",
+        "type": "github"
+      }
+    },
     "clojure-shadow-cljs-skill-src": {
       "flake": false,
       "locked": {
@@ -795,6 +824,7 @@
         "caveman-src": "caveman-src",
         "citypaul-dotfiles-src": "citypaul-dotfiles-src",
         "clojure-malli-skill-src": "clojure-malli-skill-src",
+        "clojure-repl-nix": "clojure-repl-nix",
         "clojure-shadow-cljs-skill-src": "clojure-shadow-cljs-skill-src",
         "clojure-skills-src": "clojure-skills-src",
         "coding-agent-skills": "coding-agent-skills",
