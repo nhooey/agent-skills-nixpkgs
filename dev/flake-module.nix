@@ -11,6 +11,7 @@
 }:
 {
   imports = [
+    inputs.devshell.flakeModule
     inputs.treefmt-nix.flakeModule
     inputs.nix-dev-modules.flakeModules.treefmt-presets
     inputs.nix-dev-modules.flakeModules.plans-check
