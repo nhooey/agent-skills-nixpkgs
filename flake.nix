@@ -58,6 +58,7 @@
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
         systems.follows = "systems";
+        clojure-repl-nix.follows = "clojure-repl-nix";
       };
     };
     clojure-repl-nix = {

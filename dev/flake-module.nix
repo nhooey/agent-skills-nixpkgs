@@ -132,6 +132,14 @@
             inherit (self.packages.${system}) catalog;
           };
 
+          check-fragments = import ../tests/unit/check-fragments.nix {
+            inherit pkgs system;
+            inherit (inputs) agent-skills-nix nix-dev-modules nixpkgs;
+            selfPackages = self.packages.${system};
+            selfCombinations = combos.combinations;
+            liveCatalog = self.packages.${system}.catalog;
+          };
+
           clj-skill = pkgs.runCommand "clj-skill-smoke" { } ''
             ${self.packages.${system}.clj-skill}/bin/clj-skill --help > "$out"
             test -s "$out"

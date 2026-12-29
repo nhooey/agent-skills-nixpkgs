@@ -1,8 +1,9 @@
 # Builds the pre-built skill catalog derivation (`packages.<system>.catalog`)
 # using native Nix primitives (`pkgs.formats.json` + `pkgs.linkFarm`):
 #
-#   $out/catalog.json          v1 manifest (`version`, `catalog_url`, `rev`, `skills`, `families`)
-#   $out/skills/<skill-name>   symlink to each skill's store directory
+#   $out/catalog.json              v1 manifest (`version`, `catalog_url`, `rev`, `skills`, `families`)
+#   $out/skills/<skill-name>       symlink to each skill's store directory
+#   $out/check-fragments/<name>    symlink to each skill's `passthru.checkFragments` (when present)
 #
 # Home Manager installs this single derivation at
 # `$XDG_DATA_HOME/agent-skills-catalog` so direnv can reconcile repo
@@ -38,6 +39,7 @@ let
     inherit drv;
     drvSkillName = drv.passthru.flakeSkillName;
     skillDir = "${drv}/share/agent-skills/${drvSkillName}";
+    checkFragments = drv.passthru.checkFragments or null;
   };
 
   individualCatalogSkills = lib.mapAttrs' (
@@ -63,6 +65,10 @@ let
 
   catalogSkills = individualCatalogSkills // combinationCatalogSkills;
 
+  checkFragmentsBySkill = lib.mapAttrs (_: entry: entry.checkFragments) (
+    lib.filterAttrs (_: entry: entry.checkFragments != null) catalogSkills
+  );
+
   families = lib.mapAttrs (
     _: combination:
     lib.sort builtins.lessThan (
@@ -74,10 +80,17 @@ let
     version = 1;
     catalog_url = catalogUrl;
     inherit rev;
-    skills = lib.mapAttrs (skillName: entry: {
-      path = "skills/${skillName}";
-      storePath = entry.skillDir;
-    }) catalogSkills;
+    skills = lib.mapAttrs (
+      skillName: entry:
+      {
+        path = "skills/${skillName}";
+        storePath = entry.skillDir;
+      }
+      // lib.optionalAttrs (entry.checkFragments != null) {
+        checkFragmentsPath = "check-fragments/${skillName}";
+        checkFragmentsStorePath = "${entry.checkFragments}";
+      }
+    ) catalogSkills;
     inherit families;
   };
 
@@ -92,6 +105,14 @@ let
   ++ lib.mapAttrsToList (skillName: entry: {
     name = "skills/${skillName}";
     path = entry.skillDir;
-  }) catalogSkills;
+  }) catalogSkills
+  ++ lib.mapAttrsToList (skillName: checkFragments: {
+    name = "check-fragments/${skillName}";
+    path = "${checkFragments}";
+  }) checkFragmentsBySkill;
 in
-pkgs.linkFarm name linkEntries
+(pkgs.linkFarm name linkEntries).overrideAttrs (old: {
+  passthru = (old.passthru or { }) // {
+    inherit checkFragmentsBySkill;
+  };
+})

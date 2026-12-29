@@ -32,4 +32,10 @@ assert_msg(.version == 1; "catalog check: expected version 1, got \(.version)")
 | assert_msg(($invalid_paths | length) == 0; "catalog check: unexpected skill paths: \($invalid_paths | join(", "))")
 | ([ $m.skills | to_entries[] | select((.value.storePath | startswith($store_dir + "/")) | not) | .key ]) as $invalid_store_paths
 | assert_msg(($invalid_store_paths | length) == 0; "catalog check: non-store storePaths: \($invalid_store_paths | join(", "))")
-| $m.skills | to_entries[] | "\(.key)\t\(.value.path)"
+| ([ $m.skills | to_entries[] | select((.value | has("checkFragmentsPath")) != (.value | has("checkFragmentsStorePath"))) | .key ]) as $mismatched_cf_keys
+| assert_msg(($mismatched_cf_keys | length) == 0; "catalog check: mismatched checkFragmentsPath/checkFragmentsStorePath keys: \($mismatched_cf_keys | join(", "))")
+| ([ $m.skills | to_entries[] | select((.value | has("checkFragmentsPath")) and .value.checkFragmentsPath != "check-fragments/\(.key)") | .key ]) as $invalid_cf_paths
+| assert_msg(($invalid_cf_paths | length) == 0; "catalog check: unexpected checkFragmentsPaths: \($invalid_cf_paths | join(", "))")
+| ([ $m.skills | to_entries[] | select((.value | has("checkFragmentsStorePath")) and (((.value.checkFragmentsStorePath | type) != "string") or ((.value.checkFragmentsStorePath | startswith($store_dir + "/")) | not))) | .key ]) as $invalid_cf_store_paths
+| assert_msg(($invalid_cf_store_paths | length) == 0; "catalog check: non-store checkFragmentsStorePaths: \($invalid_cf_store_paths | join(", "))")
+| $m.skills | to_entries[] | "\(.key)\t\(.value.path)\t\(.value.checkFragmentsPath // "-")"
