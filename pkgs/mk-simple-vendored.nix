@@ -37,6 +37,9 @@
   # Path under `src` (not under `srcSubpath`) of the upstream licence, shipped
   # beside SKILL.md as LICENSE, for upstreams that keep it at the repo root.
   licenseFile ? null,
+  # Optional `check-fragments.yaml` catalog attached to `passthru.checkFragments`
+  # via `mkSkillFlake` (omitted when null).
+  checkFragments ? null,
 }:
 let
   inherit (nixpkgs.lib)
@@ -52,6 +55,7 @@ let
       skillName
       extraDirs
       extraFiles
+      checkFragments
       ;
     source = { inherit owner; };
     src = if srcSubpath == null then src else "${src}/${srcSubpath}";
