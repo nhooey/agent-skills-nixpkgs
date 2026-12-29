@@ -137,6 +137,15 @@
         };
       };
     };
+    golang-skills = {
+      url = "github:nhooey/golang-skills";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        agent-skills-nix.follows = "agent-skills-nix";
+      };
+    };
     gstack-nix = {
       url = "github:nhooey/gstack-nix";
       inputs = {
@@ -241,7 +250,6 @@
         systems.follows = "systems";
         flake-parts.follows = "flake-parts";
         agent-skills-nix.follows = "agent-skills-nix";
-        skill-authoring-skills.follows = "skill-authoring-skills";
       };
     };
 

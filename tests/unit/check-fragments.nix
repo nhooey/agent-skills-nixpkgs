@@ -162,6 +162,21 @@ let
     lib.filter (drv: (drv.passthru or { }) ? checkFragments) liveDrvs
   );
 
+  expectedLiveCheckFragmentSkills = [
+    "golang-concurrency"
+    "golang-http-services"
+    "golang-hygiene"
+    "golang-performance"
+    "golang-testing"
+    "golang-tooling"
+    "shell-hygiene"
+  ];
+
+  expectedLiveCheckFragmentAggregates = [
+    "agent-skills-nhooey-golang-all"
+    "agent-skills-nhooey-shell-all"
+  ];
+
   checks = [
     {
       ok = aggPkgs."agent-skill-acme-alpha".passthru.checkFragments == alphaCf;
@@ -259,6 +274,18 @@ let
           builtins.attrValues liveCatalog.passthru.checkFragmentsBySkill
         );
       msg = "live packages.catalog checkFragments passthru contract failed";
+    }
+    {
+      ok = lib.all (
+        name: (liveCatalog.passthru.checkFragmentsBySkill or { }) ? ${name}
+      ) expectedLiveCheckFragmentSkills;
+      msg = "live packages.catalog.passthru.checkFragmentsBySkill missing expected live skills";
+    }
+    {
+      ok = lib.all (
+        pkgName: (selfPackages.${pkgName}.passthru or { }) ? checkFragments
+      ) expectedLiveCheckFragmentAggregates;
+      msg = "live aggregate skill packages missing expected passthru.checkFragments";
     }
   ];
 
