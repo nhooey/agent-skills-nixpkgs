@@ -346,6 +346,35 @@
         "type": "github"
       }
     },
+    "golang-skills": {
+      "inputs": {
+        "agent-skills-nix": [
+          "agent-skills-nix"
+        ],
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798535620,
+        "narHash": "sha256-f9NNxWktVuWylAlk2YkJg4Ye5Q9xjELzt9z6vAmq6JY=",
+        "owner": "nhooey",
+        "repo": "golang-skills",
+        "rev": "a629565bb5246eb97c5b06ababe35879e9eb6c24",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nhooey",
+        "repo": "golang-skills",
+        "type": "github"
+      }
+    },
     "gstack-nix": {
       "inputs": {
         "agent-skills-nix": [
@@ -602,6 +631,7 @@
           "flake-parts"
         ],
         "git-skills": "git-skills",
+        "golang-skills": "golang-skills",
         "gstack-nix": "gstack-nix",
         "macos-skills": "macos-skills",
         "microsoft-skills-nix": "microsoft-skills-nix",
@@ -667,11 +697,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798446766,
-        "narHash": "sha256-CKWhsuzXg6VqrU++R47XPZKAzedYp7fVXriQwyUPkp4=",
+        "lastModified": 1798536960,
+        "narHash": "sha256-Lfb4bpbnzpnr9xc3HdJVaSHfrfg1WnErE4cAXPOePP4=",
         "owner": "nhooey",
         "repo": "shell-skills",
-        "rev": "9988886287d2996bf64cecd797e8203d86cecc28",
+        "rev": "5ee6cdfa23d7b3c5a89ebad146040dc35455629f",
         "type": "github"
       },
       "original": {
@@ -696,11 +726,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798532633,
-        "narHash": "sha256-dtapDSChb1oOqd0bId8L2j8HBAsa91o//A846oIl4a8=",
+        "lastModified": 1798538926,
+        "narHash": "sha256-BlsZoRyoM9IqkjVv4732ge5SBPPmuuCAhWeLYKg9fZI=",
         "owner": "nhooey",
         "repo": "skill-authoring-skills",
-        "rev": "a129419b40f47ce3af4c71ebda95a23a0d2f9b75",
+        "rev": "fe99530ba84e192ebe8e49e2ca98adb7a0409c65",
         "type": "github"
       },
       "original": {
@@ -833,19 +863,16 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "skill-authoring-skills": [
-          "skill-authoring-skills"
-        ],
         "systems": [
           "systems"
         ]
       },
       "locked": {
-        "lastModified": 1798371828,
-        "narHash": "sha256-s5LKBuJnLwwyJrL8V49Wo09WC7IT9zTmpfnfxCE+toM=",
+        "lastModified": 1798537670,
+        "narHash": "sha256-pG7myyMGxep3sOjwS5ns7s/n7wsjxVZC70B15KUJs6o=",
         "owner": "nhooey",
         "repo": "xtdb-skills",
-        "rev": "db9d27f445d2065a92d2984d6b485623182174a2",
+        "rev": "f17631ff4b1dd523527f2bef916d95efcdd7c071",
         "type": "github"
       },
       "original": {
