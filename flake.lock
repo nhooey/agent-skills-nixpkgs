@@ -141,11 +141,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798558182,
-        "narHash": "sha256-h4snUGEpdhTt3Scr3Qugb42nilAkW4rf+IfbuPr/29A=",
+        "lastModified": 1798618214,
+        "narHash": "sha256-bmSsQy9EH2wL3Vsj/pYAW+ckxM5qYvoKQjOI19yWW90=",
         "owner": "nhooey",
         "repo": "coding-agent-skills",
-        "rev": "971345de06c53e4b1af35d39c1599dcdfe12bc51",
+        "rev": "e815da87222937077883a55cf755dcde66800634",
         "type": "github"
       },
       "original": {
