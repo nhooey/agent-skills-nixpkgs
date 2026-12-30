@@ -1,7 +1,8 @@
-# Verifies `passthru.checkFragments` propagation across every aggregation layer
-# in `agent-skills-nixpkgs` (`pkgs/aggregated.nix`, `mkAggregateSkillsFlake`,
-# `mkCombination`, `pkgs/mk-simple-vendored.nix`, and `lib/mk-skills-catalog.nix`)
-# and validates `passthru.checkFragments` invariants on live flake outputs.
+# Verifies `passthru.checkFragments` (single-skill) and
+# `passthru.checkFragmentsBySkill` (multi-skill) propagation across every
+# aggregation layer in `agent-skills-nixpkgs` (`pkgs/aggregated.nix`,
+# `mkAggregateSkillsFlake`, `mkCombination`, `pkgs/mk-simple-vendored.nix`,
+# and `lib/mk-skills-catalog.nix`) and validates invariants on live outputs.
 {
   pkgs,
   system,
@@ -64,8 +65,8 @@ let
     ];
   };
 
-  # 3. `mkCombination` (single-catalog auto-propagation, nested splicing,
-  #    multi-catalog omission on env, and prefixed combination).
+  # 3. `mkCombination` (lossless `passthru.checkFragmentsBySkill` across single,
+  #    nested, multi-catalog, and prefixed combinations).
   singleCombo = agent-skills-nix.lib.mkCombination {
     inherit nixpkgs;
     systems = [ system ];
@@ -148,8 +149,10 @@ let
     };
   };
 
-  # 6. Live output invariants (`passthru.checkFragments` values carry Nix string
-  #    context and `packages.catalog` follows the `checkFragmentsBySkill` contract).
+  # 6. Live output invariants (`passthru.checkFragments` and
+  #    `passthru.checkFragmentsBySkill` values carry Nix string context, and
+  #    multi-skill outputs expose `checkFragmentsBySkill` without singular
+  #    `checkFragments`).
   liveDrvs =
     lib.filter lib.isDerivation (builtins.attrValues selfPackages)
     ++ lib.concatMap (
@@ -158,9 +161,14 @@ let
       ++ lib.filter lib.isDerivation (builtins.attrValues combo.packages.${system})
     ) (builtins.attrValues selfCombinations);
 
-  liveCheckFragmentValues = map (drv: drv.passthru.checkFragments) (
-    lib.filter (drv: (drv.passthru or { }) ? checkFragments) liveDrvs
-  );
+  liveCheckFragmentValues = lib.concatMap (
+    drv:
+    let
+      pt = drv.passthru or { };
+    in
+    lib.optional (pt ? checkFragments) pt.checkFragments
+    ++ lib.optionals (pt ? checkFragmentsBySkill) (builtins.attrValues pt.checkFragmentsBySkill)
+  ) liveDrvs;
 
   expectedLiveCheckFragmentSkills = [
     "golang-concurrency"
@@ -172,10 +180,19 @@ let
     "shell-hygiene"
   ];
 
-  expectedLiveCheckFragmentAggregates = [
-    "agent-skills-nhooey-golang-all"
-    "agent-skills-nhooey-shell-all"
-  ];
+  expectedLiveCheckFragmentAggregates = {
+    agent-skills-nhooey-golang-all = [
+      "golang-concurrency"
+      "golang-http-services"
+      "golang-hygiene"
+      "golang-performance"
+      "golang-testing"
+      "golang-tooling"
+    ];
+    agent-skills-nhooey-shell-all = [
+      "shell-hygiene"
+    ];
+  };
 
   checks = [
     {
@@ -211,31 +228,48 @@ let
       msg = "mkCombination dropped per-skill passthru.checkFragments";
     }
     {
-      ok = singleCombo.env.${system}.passthru.checkFragments == alphaCf;
-      msg = "mkCombination did not auto-propagate single unique checkFragments onto env";
+      ok =
+        singleCombo.env.${system}.passthru.checkFragmentsBySkill == {
+          alpha = alphaCf;
+        }
+        && !(singleCombo.env.${system}.passthru ? checkFragments);
+      msg = "mkCombination env must expose lossless passthru.checkFragmentsBySkill and omit singular checkFragments";
     }
     {
-      ok = builtins.hasContext "${singleCombo.env.${system}.passthru.checkFragments}";
-      msg = "mkCombination env passthru.checkFragments lost Nix string context";
+      ok = builtins.hasContext "${singleCombo.env.${system}.passthru.checkFragmentsBySkill.alpha}";
+      msg = "mkCombination env passthru.checkFragmentsBySkill lost Nix string context";
     }
     {
       ok =
         nestedCombo.packages.${system}."agent-skill-acme-alpha".passthru.checkFragments == alphaCf
-        && nestedCombo.env.${system}.passthru.checkFragments == alphaCf;
-      msg = "nested mkCombination splicing failed to propagate passthru.checkFragments";
+        &&
+          nestedCombo.env.${system}.passthru.checkFragmentsBySkill == {
+            alpha = alphaCf;
+          }
+        && !(nestedCombo.env.${system}.passthru ? checkFragments);
+      msg = "nested mkCombination splicing failed to propagate passthru.checkFragmentsBySkill";
     }
     {
       ok =
         multiCombo.packages.${system}."agent-skill-acme-alpha".passthru.checkFragments == alphaCf
         && multiCombo.packages.${system}."agent-skill-acme-beta".passthru.checkFragments == betaCf
+        &&
+          multiCombo.env.${system}.passthru.checkFragmentsBySkill == {
+            alpha = alphaCf;
+            beta = betaCf;
+          }
         && !(multiCombo.env.${system}.passthru ? checkFragments);
-      msg = "multi-catalog mkCombination must preserve per-skill checkFragments and omit ambiguous env checkFragments";
+      msg = "multi-catalog mkCombination must expose lossless checkFragmentsBySkill on env and omit singular checkFragments";
     }
     {
       ok =
         prefixedCombo.packages.${system}."agent-skill-pref-alpha".passthru.checkFragments == alphaCf
-        && prefixedCombo.env.${system}.passthru.checkFragments == alphaCf;
-      msg = "prefixed mkCombination failed to propagate passthru.checkFragments";
+        &&
+          prefixedCombo.env.${system}.passthru.checkFragmentsBySkill == {
+            pref-alpha = alphaCf;
+          }
+        && !(prefixedCombo.env.${system}.passthru ? checkFragments);
+      msg = "prefixed mkCombination failed to propagate passthru.checkFragmentsBySkill";
     }
     {
       ok =
@@ -264,7 +298,17 @@ let
     }
     {
       ok = lib.all (v: builtins.hasContext "${v}") liveCheckFragmentValues;
-      msg = "live flake outputs carry passthru.checkFragments without Nix string context";
+      msg = "live flake outputs carry checkFragments or checkFragmentsBySkill values without Nix string context";
+    }
+    {
+      ok = lib.all (drv: !((drv.passthru or { }) ? checkFragmentsBySkill)) (
+        builtins.attrValues (
+          lib.filterAttrs (
+            pkgKey: drv: lib.hasPrefix "agent-skill-" pkgKey && lib.isDerivation drv
+          ) selfPackages
+        )
+      );
+      msg = "live single-skill derivations must not expose passthru.checkFragmentsBySkill";
     }
     {
       ok =
@@ -283,9 +327,16 @@ let
     }
     {
       ok = lib.all (
-        pkgName: (selfPackages.${pkgName}.passthru or { }) ? checkFragments
-      ) expectedLiveCheckFragmentAggregates;
-      msg = "live aggregate skill packages missing expected passthru.checkFragments";
+        pkgName:
+        let
+          pt = selfPackages.${pkgName}.passthru or { };
+          expected = expectedLiveCheckFragmentAggregates.${pkgName};
+        in
+        !(pt ? checkFragments)
+        && builtins.isAttrs (pt.checkFragmentsBySkill or null)
+        && lib.sort builtins.lessThan (builtins.attrNames pt.checkFragmentsBySkill) == expected
+      ) (builtins.attrNames expectedLiveCheckFragmentAggregates);
+      msg = "live aggregate skill packages failed passthru.checkFragmentsBySkill contract";
     }
   ];
 
@@ -296,6 +347,8 @@ assert lib.assertMsg (failures == [ ]) (
 );
 pkgs.runCommand "check-fragments-test" {
   catalog = syntheticCatalog;
+  inherit liveCatalog;
+  expectedLiveSkills = lib.concatStringsSep " " expectedLiveCheckFragmentSkills;
   alphaCf = "${alphaCf}";
   betaCf = "${betaCf}";
   nativeBuildInputs = [ pkgs.jq ];

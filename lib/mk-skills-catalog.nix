@@ -3,7 +3,7 @@
 #
 #   $out/catalog.json              v1 manifest (`version`, `catalog_url`, `rev`, `skills`, `families`)
 #   $out/skills/<skill-name>       symlink to each skill's store directory
-#   $out/check-fragments/<name>    symlink to each skill's `passthru.checkFragments` (when present)
+#   $out/check-fragments/<name>    symlink to each skill's check-fragments catalog (when present)
 #
 # Home Manager installs this single derivation at
 # `$XDG_DATA_HOME/agent-skills-catalog` so direnv can reconcile repo
@@ -65,9 +65,48 @@ let
 
   catalogSkills = individualCatalogSkills // combinationCatalogSkills;
 
-  checkFragmentsBySkill = lib.mapAttrs (_: entry: entry.checkFragments) (
+  # Losslessly merge `<skill-name> = <source>` check-fragment maps, deduplicating
+  # identical store paths while rejecting conflicting targets for the same skill.
+  mergeCheckFragments =
+    acc: incoming:
+    lib.foldl' (
+      cur: skillName:
+      let
+        nextVal = incoming.${skillName};
+        prevVal = cur.${skillName} or null;
+      in
+      if prevVal == null then
+        cur // { ${skillName} = nextVal; }
+      else if "${prevVal}" == "${nextVal}" then
+        cur
+      else
+        throw "mkSkillsCatalog: conflicting checkFragments for skill '${skillName}': '${toString prevVal}' vs '${toString nextVal}'"
+    ) acc (builtins.attrNames incoming);
+
+  perSkillCheckFragments = lib.mapAttrs (_: entry: entry.checkFragments) (
     lib.filterAttrs (_: entry: entry.checkFragments != null) catalogSkills
   );
+
+  multiSkillCheckFragmentMaps =
+    lib.concatMap (
+      drv:
+      lib.optional (
+        lib.isDerivation drv && (drv.passthru.checkFragmentsBySkill or null) != null
+      ) drv.passthru.checkFragmentsBySkill
+    ) (builtins.attrValues skillPackages)
+    ++ lib.concatMap (
+      combination:
+      let
+        envDrv = (combination.env or { }).${system} or null;
+      in
+      lib.optional (
+        envDrv != null && lib.isDerivation envDrv && (envDrv.passthru.checkFragmentsBySkill or null) != null
+      ) envDrv.passthru.checkFragmentsBySkill
+    ) (builtins.attrValues combinations);
+
+  checkFragmentsBySkill =
+    lib.foldl' mergeCheckFragments perSkillCheckFragments
+      multiSkillCheckFragmentMaps;
 
   families = lib.mapAttrs (
     _: combination:
@@ -82,13 +121,16 @@ let
     inherit rev;
     skills = lib.mapAttrs (
       skillName: entry:
+      let
+        cf = checkFragmentsBySkill.${skillName} or null;
+      in
       {
         path = "skills/${skillName}";
         storePath = entry.skillDir;
       }
-      // lib.optionalAttrs (entry.checkFragments != null) {
+      // lib.optionalAttrs (cf != null) {
         checkFragmentsPath = "check-fragments/${skillName}";
-        checkFragmentsStorePath = "${entry.checkFragments}";
+        checkFragmentsStorePath = "${cf}";
       }
     ) catalogSkills;
     inherit families;
@@ -112,7 +154,9 @@ let
   }) checkFragmentsBySkill;
 in
 (pkgs.linkFarm name linkEntries).overrideAttrs (old: {
-  passthru = (old.passthru or { }) // {
-    inherit checkFragmentsBySkill;
-  };
+  passthru =
+    (old.passthru or { })
+    // lib.optionalAttrs (checkFragmentsBySkill != { }) {
+      inherit checkFragmentsBySkill;
+    };
 })
