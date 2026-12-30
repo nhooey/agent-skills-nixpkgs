@@ -35,11 +35,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1798532692,
-        "narHash": "sha256-4flHONfcBcF4b5V300a6t8CfPECIjpCAyP453mqHQtM=",
+        "lastModified": 1798619184,
+        "narHash": "sha256-yCZW20iOLfzna1MWfRxU5hzXlpTM6VPVw6kWXTcQMkw=",
         "owner": "nhooey",
         "repo": "agent-skills-nix",
-        "rev": "7bbf67216577ad1b1bff06c037c6d442c54d3e72",
+        "rev": "24584b7e83a5d8e4736b3285f3fee2a2817e056e",
         "type": "github"
       },
       "original": {
@@ -141,11 +141,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798621085,
-        "narHash": "sha256-YoYgDgZ0SmUcysafrhCnm2HWdJTxL+APnA8hCm0KQ/o=",
+        "lastModified": 1798622935,
+        "narHash": "sha256-S+Dq7Ho8ajDdyWDplRM+ZjfwimSLUnosVBqG0H4V8Pc=",
         "owner": "nhooey",
         "repo": "coding-agent-skills",
-        "rev": "07060ea147a295235ebbf584fc8a35573b80c2b9",
+        "rev": "2001fa2416da3e649ab21c24389b6f3c98954aaa",
         "type": "github"
       },
       "original": {
@@ -362,11 +362,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798535620,
-        "narHash": "sha256-f9NNxWktVuWylAlk2YkJg4Ye5Q9xjELzt9z6vAmq6JY=",
+        "lastModified": 1798624109,
+        "narHash": "sha256-DdGg9vbnmJWar38y9Tnqa4gixzy4msUpUItSBttof/M=",
         "owner": "nhooey",
         "repo": "golang-skills",
-        "rev": "a629565bb5246eb97c5b06ababe35879e9eb6c24",
+        "rev": "ccda12306cb35b3b6f7a04ad24b664e9c405b5a4",
         "type": "github"
       },
       "original": {
@@ -697,11 +697,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798536960,
-        "narHash": "sha256-Lfb4bpbnzpnr9xc3HdJVaSHfrfg1WnErE4cAXPOePP4=",
+        "lastModified": 1798622378,
+        "narHash": "sha256-EFLrO6hxrTMs0dos5Nj3DY5CJNIPke/xc9kNCvarRhU=",
         "owner": "nhooey",
         "repo": "shell-skills",
-        "rev": "5ee6cdfa23d7b3c5a89ebad146040dc35455629f",
+        "rev": "9f8e46ff45be6d333ed2dcdab3d17de0937b96cb",
         "type": "github"
       },
       "original": {
@@ -868,11 +868,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798537670,
-        "narHash": "sha256-pG7myyMGxep3sOjwS5ns7s/n7wsjxVZC70B15KUJs6o=",
+        "lastModified": 1798622117,
+        "narHash": "sha256-/budWDzqGfPHIVFpF1dyGJSqJf7moMT6nF9rVW2Uhnw=",
         "owner": "nhooey",
         "repo": "xtdb-skills",
-        "rev": "f17631ff4b1dd523527f2bef916d95efcdd7c071",
+        "rev": "3f32ea3729cc24a7cc9468cc21fadd45626dd01e",
         "type": "github"
       },
       "original": {
