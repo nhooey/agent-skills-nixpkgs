@@ -120,8 +120,6 @@
             rootSkillInputs = builtins.attrNames (builtins.removeAttrs rootInputs infrastructureInputs);
           };
 
-          home-manager-module = import ../tests/unit/home-manager-module.nix { inherit pkgs; };
-
           claude-ai-skill-zips = import ../tests/unit/claude-ai-skill-zips.nix {
             inherit pkgs;
             claudeAiSkillZips = self.packages.${system}.claude-ai-skill-zips;

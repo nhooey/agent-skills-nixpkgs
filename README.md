@@ -27,20 +27,24 @@ nix build github:nhooey/agent-skills-nixpkgs#agent-skill-blader-humanizer
 nix build github:nhooey/agent-skills-nixpkgs#catalog
 ```
 
-#### Declarative install via home-manager (with Nix Flakes)
+#### Declarative install via `agent-skills-nix`
+
+Use `agent-skills-nix` to install skills declaratively with Home Manager (`homeManagerModules.default` and `programs.agent-skills-nix`) or project-local manifests (`.agents/skills.yaml` with `homeManagerModules.skills-catalog`).
 
 ```nix
 {
   inputs = {
+    agent-skills-nix.url = "github:nhooey/agent-skills-nix";
     agent-skills-nixpkgs.url = "github:nhooey/agent-skills-nixpkgs";
   };
-  outputs = { agent-skills-nixpkgs, ... }: {
+  outputs = { agent-skills-nix, agent-skills-nixpkgs, ... }: {
     homeConfigurations.<name> = home-manager.lib.homeManagerConfiguration {
       modules = [
-        agent-skills-nixpkgs.homeManagerModules.default
+        agent-skills-nix.homeManagerModules.default
         ({ pkgs, ... }: {
-          programs.agent-skills = {
+          programs.agent-skills-nix = {
             enable = true;
+            scope = "personal";
             skills = [
               agent-skills-nixpkgs.packages.${pkgs.stdenv.hostPlatform.system}.agent-skill-blader-humanizer
             ];
@@ -52,7 +56,7 @@ nix build github:nhooey/agent-skills-nixpkgs#catalog
 }
 ```
 
-The home-manager module symlinks every skill listed in `programs.agent-skills.skills` into `programs.agent-skills.target` (default `~/.claude/skills`).
+See [`nhooey/agent-skills-nix`](https://github.com/nhooey/agent-skills-nix) for the full `programs.agent-skills-nix` module options and `.agents/skills.yaml` workflow.
 
 ## Category 2 — aggregated first-party repos (`pkgs/aggregated.nix`)
 
@@ -132,5 +136,5 @@ Composable language layers sit beside the family combinations and omit `base` so
 ## How it relates to other repos
 
 - **[`nhooey/agent-skills-nix`](https://github.com/nhooey/agent-skills-nix)** — the library. Provides `mkSkillFlake`, `mkAllSkillsFlake`, `mkAggregateSkillsFlake`, `mkCombination`, and `mkSkillsEnv`. Consumed by this repo and by the first-party content repos.
-- **[`nhooey/nix-skills`](https://github.com/nhooey/nix-skills)** — first-party skill content the author maintains, using `mkAllSkillsFlake`. A good reference for authoring your own skills repo; `nix flake init -t github:nhooey/agent-skills-nixpkgs` scaffolds one.
+- **[`nhooey/nix-skills`](https://github.com/nhooey/nix-skills)** — first-party skill content the author maintains, using `mkAllSkillsFlake`. A good reference for authoring your own skills repo.
 - **`nhooey/agent-skills-nixpkgs`** (this repo) — aggregates all three categories above.
