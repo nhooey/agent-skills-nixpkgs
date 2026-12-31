@@ -355,13 +355,6 @@
           mkSkillsCatalog = import ./lib/mk-skills-catalog.nix;
         };
 
-        homeManagerModules.default = import ./modules/home-manager;
-
-        templates.default = {
-          path = ./templates/skills-repo;
-          description = "A first-party Claude Code skills repo using agent-skills-nix.lib.mkAllSkillsFlake";
-        };
-
         # Category 3 — kept OUT of `packages.<sys>`. Each combination is a
         # system-parametric mkCombination result: `env.<sys>` (a single
         # home-manager package) and `packages.<sys>` (so the whole combination
