@@ -48,7 +48,6 @@
           pkgs.babashka
           pkgs.jq
           pkgs.npins
-          pkgs.python3
         ];
         commands = [
           # ci
