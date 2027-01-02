@@ -26,7 +26,10 @@ assert lib.assertMsg (
 ) "mkClaudeAiSkillZips: every entry in `skills` must be a derivation";
 pkgs.runCommand name
   {
-    nativeBuildInputs = [ pkgs.python3 ];
+    nativeBuildInputs = [
+      pkgs.babashka
+      pkgs.libarchive
+    ];
     passAsFile = [ "skillPaths" ];
     skillPaths = lib.concatMapStringsSep "\n" toString skillList;
     passthru = {
@@ -34,7 +37,7 @@ pkgs.runCommand name
     };
   }
   ''
-    python3 ${./build-claude-ai-skill-zips.py} \
+    bb ${./build-claude-ai-skill-zips.bb} \
       --out "$out" \
       --store-dir ${lib.escapeShellArg builtins.storeDir} \
       --skill-paths-file "$skillPathsPath"

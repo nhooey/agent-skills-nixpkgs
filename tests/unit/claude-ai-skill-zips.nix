@@ -88,10 +88,13 @@ let
 in
 pkgs.runCommand "claude-ai-skill-zips-test"
   {
-    nativeBuildInputs = [ pkgs.python3 ];
+    nativeBuildInputs = [
+      pkgs.babashka
+      pkgs.unzip
+    ];
   }
   ''
-    python3 ${../helpers/verify-claude-ai-skill-zips.py} \
+    bb ${../helpers/verify-claude-ai-skill-zips.bb} \
       --v1-list ${v1List} \
       --v1-attrset ${v1Attrset} \
       --v1-reversed ${v1Reversed} \
